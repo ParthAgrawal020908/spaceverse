@@ -158,11 +158,18 @@ html.locked .deck{opacity:0;pointer-events:none}
 .boardBtn kbd{margin-left:8px;opacity:.7}
 .deepBtn{bottom:calc(142px + env(safe-area-inset-bottom,0px));border-color:#ffd36e;color:#ffd36e}
 .pad{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(52px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:10px}
-.pad button{width:68px;height:68px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.pad button{width:68px;height:68px;border-radius:50%;border:1px solid var(--line);background:rgba(6,8,18,.88);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .pad button.on{border-color:var(--ion);color:var(--ion)}
-.pad .sub{width:56px;height:56px;align-self:center;font-size:8px}
+.pad .sub{width:56px;height:56px;align-self:flex-end;font-size:8px}
 .pad #boost.on{border-color:var(--glow);color:var(--glow)}
 @media (pointer:coarse){.pad{display:flex}}
+.joy{position:fixed;z-index:15;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(56px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;
+  border:1px solid var(--line);background:radial-gradient(circle,rgba(20,30,44,.9) 0,rgba(6,8,18,.88) 70%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;touch-action:none}
+.joy::before{content:"";position:absolute;inset:22%;border-radius:50%;border:1px dashed rgba(238,240,246,.12)}
+.joy .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1px solid var(--ink);background:rgba(238,240,246,.14);transition:transform .15s ease-out;pointer-events:none}
+.joy.on{border-color:var(--ion)}
+.joy.on .knob{transition:none;border-color:var(--ion);background:rgba(127,233,255,.22)}
+@media (pointer:coarse){.joy{display:block}}
 
 /* ---------- touch screens: bigger targets, readable type ---------- */
 @media (pointer:coarse){
@@ -194,8 +201,10 @@ html.locked .deck{opacity:0;pointer-events:none}
   .sheet article{padding:22px 18px}
   .brief dl{grid-template-columns:1fr 1fr}
   .alist{grid-template-columns:1fr}
-  .boardBtn{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 140px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .deepBtn{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+  .boardBtn{bottom:calc(196px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 140px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .deepBtn{bottom:calc(246px + env(safe-area-inset-bottom,0px))}
+  .ach{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+  .joy{width:116px;height:116px}
   .hud{gap:10px}
   .tele{gap:4px 12px}
   .hint{max-width:calc(100vw - 120px);left:16px;right:104px;transform:none;margin:0 auto;top:calc(50% + 40px)}
@@ -208,6 +217,9 @@ html.locked .deck{opacity:0;pointer-events:none}
 /* tablets: room for everything, slightly larger type */
 @media (min-width:641px) and (pointer:coarse){
   .pad{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  .joy{left:max(28px,env(safe-area-inset-left,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));width:140px;height:140px}
+  .joy .knob{width:60px;height:60px;margin:-30px 0 0 -30px}
+  .panel{bottom:calc(228px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 330px)}
 }
 @media (min-width:641px) and (max-width:1100px) and (pointer:coarse){
   .panel{width:min(440px,calc(100vw - 180px))}
@@ -216,7 +228,9 @@ html.locked .deck{opacity:0;pointer-events:none}
 /* short landscape screens (phones on their side) */
 @media (max-height:520px) and (orientation:landscape){
   .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
-  .panel{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;width:min(320px,calc(100vw - 300px));max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);padding:14px 16px;gap:8px}
+  .panel{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;width:min(320px,calc(100vw - 300px));max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);padding:14px 16px;gap:8px}
+  .joy{width:104px;height:104px;bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  .joy .knob{width:46px;height:46px;margin:-23px 0 0 -23px}
   .panel h1{font-size:26px}.panel h2{font-size:20px}
   #p-missions .plist{display:none}
   .caps{gap:6px}
@@ -227,10 +241,36 @@ html.locked .deck{opacity:0;pointer-events:none}
   .deepBtn{bottom:calc(102px + env(safe-area-inset-bottom,0px))}
   .ach{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
   #radar{display:none}
-  .hint{top:calc(62px + env(safe-area-inset-top,0px));left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;justify-content:flex-end;max-width:calc(100vw - 380px)}
+  .hint{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);flex-wrap:nowrap;max-width:calc(100vw - 340px);overflow:hidden;font-size:9px}
+  .hint span{padding:2px 6px}
+  .chip{min-height:30px;padding:5px 11px;font-size:9px;letter-spacing:.14em}
+  .brand{min-height:30px;font-size:12px}
+  .brand svg{width:18px;height:18px}
+  .tools{gap:6px}
+  .panel p{font-size:11px;line-height:1.55}
+  .label{font-size:9px}
   .tele .hide-s{display:none}
   .sheet{place-items:start center}
   .sheet article{padding:20px 18px;gap:16px}
+}
+/* very short screens (landscape phones inside an app browser) */
+@media (max-height:360px) and (orientation:landscape){
+  .top{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
+  .chip{min-height:26px;padding:4px 9px}
+  .panel{top:calc(44px + env(safe-area-inset-top,0px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);padding:10px 12px;gap:6px;width:min(300px,calc(100vw - 330px))}
+  .panel h2{font-size:17px}
+  .caps,.panel .warn{display:none}
+  .joy{width:88px;height:88px;bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  .joy .knob{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .pad{bottom:calc(30px + env(safe-area-inset-bottom,0px));gap:8px}
+  .pad button{width:52px;height:52px;font-size:8px}
+  .pad .sub{width:44px;height:44px}
+  .hud{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:9px}
+  .tele{gap:2px 10px}
+  .boardBtn{bottom:calc(40px + env(safe-area-inset-bottom,0px));padding:8px 14px;font-size:10px}
+  .deepBtn{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .ach{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .hint{display:none}
 }
 
 .sheet{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(3,4,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -296,11 +336,6 @@ html.locked .deck{opacity:0;pointer-events:none}
   <div class="reticle" aria-hidden="true"></div>
   <div id="markers"></div>
 
-  <section class="panel" id="p-hero" aria-label="Studio">
-    <div class="label">SPACEVERSE · interactive worlds</div>
-    <h1>Creative Digital Experiences</h1>
-    <p><strong>SPACEVERSE</strong> builds interactive worlds for the web: realtime 3D, generative sound and shader light. This page is one of them. Look around and fly anywhere.</p>
-  </section>
   <section class="panel" id="p-missions" aria-label="Missions">
     <div class="label">Orbital station · mission log</div>
     <h2>Missions launched</h2>
@@ -338,10 +373,11 @@ html.locked .deck{opacity:0;pointer-events:none}
   <button class="boardBtn deepBtn" id="deepBtn" hidden>Enter</button>
   <button class="boardBtn" id="boardBtn" hidden>Board SV-01 <kbd>B</kbd></button>
 
+  <div class="joy" id="joy" aria-label="Movement joystick: push up to fly forward, down to reverse, sideways to strafe"><div class="knob" id="knob"></div></div>
   <div class="pad" aria-label="Flight controls">
-    <button id="boost" class="sub">Boost</button>
-    <button id="thrust">Thrust</button>
-    <button id="brake">Back</button>
+    <button id="boost">Boost</button>
+    <button id="thrust" class="sub">Rise</button>
+    <button id="brake" class="sub">Sink</button>
   </div>
 
   <div class="hud" aria-live="off">
@@ -437,7 +473,7 @@ const PROJECTS=[
   li.innerHTML=`<button data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${p.name}</span><em>${p.year}</em></button>`;
   ul.appendChild(li);
 }));
-if(TOUCH) $('ctl').innerHTML='<dt>Drag</dt><dd>Look around, 360°</dd><dt>Thrust</dt><dd>Hold to fly forward</dd><dt>Back</dt><dd>Hold to reverse</dd><dt>Boost</dt><dd>Hold with Thrust to go faster. In the ship it becomes Warp</dd><dt>Pinch</dt><dd>Two fingers apart to nudge forward, together to drift back</dd><dt>Board</dt><dd>Tap the button that appears near your ship</dd><dt>1P / 3P</dt><dd>First or third person</dd><dt>Tap</dt><dd>Open a mission card, or send a pulse</dd><dt>Markers</dt><dd>Tap to autopilot there</dd>';
+if(TOUCH) $('ctl').innerHTML='<dt>Drag</dt><dd>Look around, 360°</dd><dt>Joystick</dt><dd>Push up to fly forward, down to reverse, sideways to strafe</dd><dt>Rise / Sink</dt><dd>Hold to move up or down</dd><dt>Boost</dt><dd>Hold while moving to go faster. In the ship it becomes Warp</dd><dt>Pinch</dt><dd>Two fingers apart to nudge forward, together to drift back</dd><dt>Board</dt><dd>Tap the button that appears near your ship</dd><dt>1P / 3P</dt><dd>First or third person</dd><dt>Tap</dt><dd>Open a mission card, or send a pulse</dd><dt>Markers</dt><dd>Tap to autopilot there</dd>';
 
 /* ================= GLSL ================= */
 const NOISE=`
@@ -1829,7 +1865,7 @@ function enter(){
     warpBoost=RM?0:Math.sin(Math.min(1,t)*Math.PI)*.9;
     pos.z=10-e*12; if(t>.45) station.visible=true;
   },()=>{ intro.visible=false; warpBoost=0; controlsOn=true; root.classList.remove('locked'); unlock('liftoff');
-    $('hint').innerHTML=TOUCH?'<span><kbd>Drag</kbd> to look</span><span>Hold <kbd>Thrust</kbd> to jet</span><span><kbd>Pinch</kbd> to nudge</span><span>Your ship is parked at the station</span><span><kbd>Tap</kbd> a marker for autopilot</span>'
+    $('hint').innerHTML=TOUCH?'<span><kbd>Drag</kbd> to look</span><span><kbd>Joystick</kbd> to fly</span><span><kbd>Tap</kbd> a marker for autopilot</span>'
       :'<span><kbd>Drag</kbd> to look</span><span><kbd>W A S D</kbd> to fly</span><span><kbd>Shift</kbd> boost</span><span><kbd>V</kbd> 1st / 3rd person</span><span><kbd>B</kbd> board your ship</span><span><kbd>Click</kbd> a marker for autopilot</span>';
     setTimeout(hideHint,9000);
   });
@@ -1894,7 +1930,7 @@ function crossOver(to,center){
 /* ================= input ================= */
 let drag=null, lockOn=false;
 const mouse={x:-1,y:-1};
-const isUI=t=>t.closest&&t.closest('button,a,.panel,.sheet,.top,.pad,.hud button');
+const isUI=t=>t.closest&&t.closest('button,a,.panel,.sheet,.top,.pad,.joy,.hud button');
 const touches=new Map(); let pinch=null;
 const tDist=()=>{ const [a,b]=[...touches.values()]; return Math.hypot(a.x-b.x,a.y-b.y); };
 addEventListener('pointerdown',e=>{
@@ -1962,10 +1998,22 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('keyup',e=>{ keys.delete(e.code); if(e.code==='Space') warpHeld=false; });
-addEventListener('blur',()=>{ keys.clear(); warpHeld=false; thrustBtn=0; boostBtn=false; });
+addEventListener('blur',()=>{ keys.clear(); warpHeld=false; thrustBtn=0; boostBtn=false; riseBtn=0; joyX=joyY=0; });
 const holdBtn=(el,v)=>{ el.addEventListener('pointerdown',e=>{e.preventDefault(); thrustBtn=v; el.classList.add('on'); auto=null; hideHint();});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{ if(thrustBtn===v) thrustBtn=0; el.classList.remove('on');})); };
-holdBtn($('thrust'),1); holdBtn($('brake'),-1);
+let riseBtn=0;
+const riseHold=(el,v)=>{ el.addEventListener('pointerdown',e=>{e.preventDefault(); riseBtn=v; el.classList.add('on'); auto=null; hideHint();});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{ if(riseBtn===v) riseBtn=0; el.classList.remove('on');})); };
+riseHold($('thrust'),1); riseHold($('brake'),-1);
+/* movement joystick (touch screens) */
+let joyX=0,joyY=0; { const jEl=$('joy'), kEl=$('knob'); let jid=null;
+  const jMove=e=>{ const r=jEl.getBoundingClientRect(), R=r.width/2; let dx=e.clientX-(r.left+R), dy=e.clientY-(r.top+R); const m=Math.hypot(dx,dy), lim=R*.62;
+    if(m>lim){ dx*=lim/m; dy*=lim/m; } kEl.style.transform=`translate(${dx}px,${dy}px)`;
+    let nx=dx/lim, ny=dy/lim; const mag=Math.hypot(nx,ny); if(mag<.12){ nx=0; ny=0; } joyX=nx; joyY=ny; };
+  const jEnd=e=>{ if(e.pointerId!==jid) return; jid=null; joyX=joyY=0; kEl.style.transform=''; jEl.classList.remove('on'); };
+  jEl.addEventListener('pointerdown',e=>{ e.preventDefault(); if(jid!==null) return; jid=e.pointerId; try{ jEl.setPointerCapture(jid); }catch(_){} jEl.classList.add('on'); auto=null; hideHint(); jMove(e); });
+  jEl.addEventListener('pointermove',e=>{ if(e.pointerId===jid) jMove(e); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>jEl.addEventListener(ev,jEnd)); }
 let boostBtn=false; { const bEl=$('boost');
   bEl.addEventListener('pointerdown',e=>{ e.preventDefault(); boostBtn=true; bEl.classList.add('on'); auto=null; hideHint();
     if(mode==='ship'&&!warpHeld){ warpHeld=true; boom(false); } });
@@ -1988,7 +2036,7 @@ function toggleShip(){
     scene.attach(ship); ship.userData.docked=false; hideHint();
     mode='ship'; pos.copy(sp); vel.set(0,0,0); yaw=Math.atan2(-f.x,-f.z); pitch=Math.asin(Math.max(-1,Math.min(1,f.y))); ship.quaternion.setFromEuler(_e2.set(pitch,yaw,0));
     toast('Undocking…',1800); flyTo(sp.clone().addScaledVector(f,-28),sp.clone().addScaledVector(f,-90),2600,()=>{ vel.set(0,0,0); sweep(true); unlock('board');
-      toast(TOUCH?'SV-01 online · Thrust to fly':'SV-01 online · W to fly · hold Space to warp · B to step out',4200); });
+      toast(TOUCH?'SV-01 online · push the joystick to fly':'SV-01 online · W to fly · hold Space to warp · B to step out',4200); });
   } else {
     mode='suit'; shipDim=dim; POI.ship.dim=dim; vel.copy(up).multiplyScalar(4); pos.addScaledVector(up,3.4);
     toast('Spacewalk · B to board again');
@@ -2057,7 +2105,7 @@ function drawRadar(){
 }
 
 /* ================= panels ================= */
-const panels={hero:$('p-hero'),missions:$('p-missions'),obs:$('p-obs'),contact:$('p-contact'),info:$('p-info')};
+const panels={missions:$('p-missions'),obs:$('p-obs'),contact:$('p-contact'),info:$('p-info')};
 let curPanel=null;
 function setPanel(k){ if(k===curPanel) return; curPanel=k; Object.entries(panels).forEach(([n,el])=>el.classList.toggle('on',n===k)); }
 function info(label,title,text){ $('iLabel').textContent=label; $('iTitle').textContent=title; $('iText').textContent=text; }
@@ -2090,9 +2138,9 @@ function frame(){
   if(controlsOn&&!transitioning){
     boost=keys.has('ShiftLeft')||keys.has('ShiftRight')||boostBtn;
     const SHIPM=mode==='ship'; const acc=(SHIPM?(boost?320:130):(boost?55:20))*dt;
-    const f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)+thrustBtn;
-    const s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);
-    const u=(keys.has('KeyR')||keys.has('KeyE')?1:0)-(keys.has('KeyF')||keys.has('KeyQ')?1:0);
+    const f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)+thrustBtn-joyY;
+    const s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joyX;
+    const u=(keys.has('KeyR')||keys.has('KeyE')?1:0)-(keys.has('KeyF')||keys.has('KeyQ')?1:0)+riseBtn;
     if(keys.has('ArrowLeft')) yawV+=.0025; if(keys.has('ArrowRight')) yawV-=.0025;
     vel.addScaledVector(fwd,f*acc).addScaledVector(right,s*acc).addScaledVector(up,u*acc); inF=f; inS=s; inU=u;
     if(warpHeld&&SHIPM){ vel.addScaledVector(fwd,1100*dt); warpTime+=dt; if(warpTime>3) unlock('warp'); } else warpTime=0;
@@ -2269,7 +2317,6 @@ function frame(){
       else if(dB<190){ setPanel('obs'); }
       else if(dC<36){ setPanel('contact'); }
       else if(planet&&planet[0]==='nyx'){ info('Uncharted · Nyx','The planet on no chart','Dark, cold and veined with violet light. Nobody filed a flight plan out here. Congratulations, you are the first.'); setPanel('info'); }
-      else if(dO<26){ setPanel('hero'); }
       else setPanel(null);
     }
   } else setPanel(null);
