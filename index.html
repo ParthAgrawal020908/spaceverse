@@ -1,3 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#03040a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="SPACEVERSE: fly freely through a hand-built universe in your browser, on desktop, tablet or phone.">
 <title>SPACEVERSE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +30,11 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{margin:0;background:var(--void);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--glow);color:var(--void)}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:1px dashed var(--glow);outline-offset:3px}
 
 #world{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
@@ -42,6 +53,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{border-color:var(--ion);color:var(--ion)}
 .chip b{font-weight:400;color:var(--glow)}
+.sm-t{display:none}
+@media (pointer:coarse){.sm-t{display:inline}.lg-t{display:none}}
 @media(max-width:640px){.chip.hide-s{display:none}.lg{display:none}}
 @media(min-width:641px){.sm{display:none}}
 
@@ -80,7 +93,7 @@ html.locked .deck{opacity:0;pointer-events:none}
 
 .panel{position:fixed;z-index:16;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));
   padding:20px 22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1);display:grid;gap:12px;max-height:calc(100vh - 220px);overflow:auto}
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1);display:grid;gap:12px;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 @media(min-width:760px){.panel{left:max(28px,env(safe-area-inset-left,0px))}}
 @media(max-width:640px){#p-missions .plist{display:none}.panel{top:calc(68px + env(safe-area-inset-top,0px));bottom:auto;padding:16px}}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
@@ -116,7 +129,7 @@ html.locked .deck{opacity:0;pointer-events:none}
 .hud .right{display:flex;gap:14px;align-items:flex-end}
 #radar{width:96px;height:96px;border-radius:50%;border:1px solid var(--line);background:rgba(6,8,18,.4)}
 @media(max-width:640px){#radar{display:none}}
-.hud button{pointer-events:auto;display:flex;align-items:center;gap:8px;letter-spacing:.18em;text-transform:uppercase;font-size:10px;color:var(--dim)}
+.hud button{pointer-events:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;letter-spacing:.18em;text-transform:uppercase;font-size:10px;color:var(--dim)}
 .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
 .eq span{width:2px;background:var(--ink);height:30%;animation:eq 1s ease-in-out infinite}
 .eq span:nth-child(2){animation-delay:-.3s}.eq span:nth-child(3){animation-delay:-.6s}.eq span:nth-child(4){animation-delay:-.15s}
@@ -124,7 +137,7 @@ html.locked .deck{opacity:0;pointer-events:none}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 
 .hint{position:fixed;z-index:17;left:50%;top:calc(50% + 46px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100vw - 32px);pointer-events:none;transition:opacity .8s;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.hint span{border:1px solid var(--line);border-radius:4px;padding:3px 7px;background:rgba(6,8,18,.5)}
+.hint span{border:1px solid var(--line);border-radius:4px;padding:3px 7px;background:rgba(6,8,18,.5);white-space:nowrap}
 .hint kbd{font-family:inherit;color:var(--ion)}
 .hint.gone{opacity:0}
 .toast{position:fixed;z-index:18;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;
@@ -147,7 +160,78 @@ html.locked .deck{opacity:0;pointer-events:none}
 .pad{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(52px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:10px}
 .pad button{width:68px;height:68px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .pad button.on{border-color:var(--ion);color:var(--ion)}
+.pad .sub{width:56px;height:56px;align-self:center;font-size:8px}
+.pad #boost.on{border-color:var(--glow);color:var(--glow)}
 @media (pointer:coarse){.pad{display:flex}}
+
+/* ---------- touch screens: bigger targets, readable type ---------- */
+@media (pointer:coarse){
+  #lookBtn{display:none}
+  .chip{min-height:38px;padding:8px 14px;font-size:10.5px}
+  .brand{min-height:38px}
+  .sheet .x{width:44px;height:44px;top:8px;right:8px;font-size:20px}
+  .plist button{padding:10px 0;font-size:12px}
+  .btn{min-height:40px;padding:9px 16px}
+  .dest .btn{min-height:40px}
+  .mk{padding:8px;margin:-8px}
+  .mk i{width:11px;height:11px}
+  .hud button{min-height:40px}
+  .panel p{font-size:12px}
+  .sheet p{font-size:13px}
+  .ctl{font-size:12px}
+  .hint{font-size:10px}
+}
+/* phones, portrait */
+@media (max-width:640px){
+  .top{gap:8px}
+  .brand{font-size:13px;gap:8px}
+  .brand svg{width:20px;height:20px}
+  .tools{gap:6px}
+  .chip{padding:8px 11px;letter-spacing:.12em}
+  .panel{width:calc(100vw - 32px);max-height:42vh;max-height:42dvh}
+  .panel h1{font-size:30px}
+  .panel h2{font-size:22px}
+  .sheet article{padding:22px 18px}
+  .brief dl{grid-template-columns:1fr 1fr}
+  .alist{grid-template-columns:1fr}
+  .boardBtn{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 140px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .deepBtn{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+  .hud{gap:10px}
+  .tele{gap:4px 12px}
+  .hint{max-width:calc(100vw - 120px);left:16px;right:104px;transform:none;margin:0 auto;top:calc(50% + 40px)}
+}
+@media (max-width:380px){
+  .brand span,.brand{letter-spacing:.06em}
+  .chip{padding:8px 9px}
+  #sndLabel{display:none}
+}
+/* tablets: room for everything, slightly larger type */
+@media (min-width:641px) and (pointer:coarse){
+  .pad{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:641px) and (max-width:1100px) and (pointer:coarse){
+  .panel{width:min(440px,calc(100vw - 180px))}
+  .tele{font-size:11px}
+}
+/* short landscape screens (phones on their side) */
+@media (max-height:520px) and (orientation:landscape){
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .panel{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;width:min(320px,calc(100vw - 300px));max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);padding:14px 16px;gap:8px}
+  .panel h1{font-size:26px}.panel h2{font-size:20px}
+  #p-missions .plist{display:none}
+  .caps{gap:6px}
+  .pad{flex-direction:row;align-items:flex-end;bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+  .pad button{width:60px;height:60px}
+  .pad .sub{width:50px;height:50px}
+  .boardBtn{bottom:calc(56px + env(safe-area-inset-bottom,0px));padding:10px 16px}
+  .deepBtn{bottom:calc(102px + env(safe-area-inset-bottom,0px))}
+  .ach{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  #radar{display:none}
+  .hint{top:calc(62px + env(safe-area-inset-top,0px));left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;justify-content:flex-end;max-width:calc(100vw - 380px)}
+  .tele .hide-s{display:none}
+  .sheet{place-items:start center}
+  .sheet article{padding:20px 18px;gap:16px}
+}
 
 .sheet{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(3,4,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-bottom,0px));user-select:text;-webkit-user-select:text;touch-action:auto}
@@ -175,6 +259,8 @@ html.locked .deck{opacity:0;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){.play{animation:none}}
 </style>
+</head>
+<body>
 
 <canvas id="world" aria-label="Free-flight space scene. Drag to look around, use W A S D to fly."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -218,7 +304,7 @@ html.locked .deck{opacity:0;pointer-events:none}
   <section class="panel" id="p-missions" aria-label="Missions">
     <div class="label">Orbital station · mission log</div>
     <h2>Missions launched</h2>
-    <p>Each card orbiting the station is a project. Click one to open its brief.</p>
+    <p>Each card orbiting the station is a project. <span class="lg-t">Click</span><span class="sm-t">Tap</span> one to open its brief.</p>
     <ul class="plist" id="plist"></ul>
   </section>
   <section class="panel" id="p-obs" aria-label="Observatory">
@@ -253,6 +339,7 @@ html.locked .deck{opacity:0;pointer-events:none}
   <button class="boardBtn" id="boardBtn" hidden>Board SV-01 <kbd>B</kbd></button>
 
   <div class="pad" aria-label="Flight controls">
+    <button id="boost" class="sub">Boost</button>
     <button id="thrust">Thrust</button>
     <button id="brake">Back</button>
   </div>
@@ -350,7 +437,7 @@ const PROJECTS=[
   li.innerHTML=`<button data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${p.name}</span><em>${p.year}</em></button>`;
   ul.appendChild(li);
 }));
-if(TOUCH) $('ctl').innerHTML='<dt>Drag</dt><dd>Look around, 360°</dd><dt>Thrust</dt><dd>Hold to fly forward</dd><dt>Back</dt><dd>Hold to reverse</dd><dt>Tap</dt><dd>Open a mission card, or send a pulse</dd><dt>Markers</dt><dd>Tap to autopilot there</dd>';
+if(TOUCH) $('ctl').innerHTML='<dt>Drag</dt><dd>Look around, 360°</dd><dt>Thrust</dt><dd>Hold to fly forward</dd><dt>Back</dt><dd>Hold to reverse</dd><dt>Boost</dt><dd>Hold with Thrust to go faster. In the ship it becomes Warp</dd><dt>Pinch</dt><dd>Two fingers apart to nudge forward, together to drift back</dd><dt>Board</dt><dd>Tap the button that appears near your ship</dd><dt>1P / 3P</dt><dd>First or third person</dd><dt>Tap</dt><dd>Open a mission card, or send a pulse</dd><dt>Markers</dt><dd>Tap to autopilot there</dd>';
 
 /* ================= GLSL ================= */
 const NOISE=`
@@ -1742,7 +1829,7 @@ function enter(){
     warpBoost=RM?0:Math.sin(Math.min(1,t)*Math.PI)*.9;
     pos.z=10-e*12; if(t>.45) station.visible=true;
   },()=>{ intro.visible=false; warpBoost=0; controlsOn=true; root.classList.remove('locked'); unlock('liftoff');
-    $('hint').innerHTML=TOUCH?'<span><kbd>Drag</kbd> to look</span><span>Hold <kbd>Thrust</kbd> to jet</span><span>Your ship is parked at the station</span><span><kbd>Tap</kbd> a marker for autopilot</span>'
+    $('hint').innerHTML=TOUCH?'<span><kbd>Drag</kbd> to look</span><span>Hold <kbd>Thrust</kbd> to jet</span><span><kbd>Pinch</kbd> to nudge</span><span>Your ship is parked at the station</span><span><kbd>Tap</kbd> a marker for autopilot</span>'
       :'<span><kbd>Drag</kbd> to look</span><span><kbd>W A S D</kbd> to fly</span><span><kbd>Shift</kbd> boost</span><span><kbd>V</kbd> 1st / 3rd person</span><span><kbd>B</kbd> board your ship</span><span><kbd>Click</kbd> a marker for autopilot</span>';
     setTimeout(hideHint,9000);
   });
@@ -1808,20 +1895,29 @@ function crossOver(to,center){
 let drag=null, lockOn=false;
 const mouse={x:-1,y:-1};
 const isUI=t=>t.closest&&t.closest('button,a,.panel,.sheet,.top,.pad,.hud button');
+const touches=new Map(); let pinch=null;
+const tDist=()=>{ const [a,b]=[...touches.values()]; return Math.hypot(a.x-b.x,a.y-b.y); };
 addEventListener('pointerdown',e=>{
   if(!controlsOn||isUI(e.target)) return;
   if(lockOn){ clickAt(W/2,H/2); return; }
+  if(e.pointerType==='touch'){ touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(touches.size===2){ pinch={d:tDist()}; drag=null; canvas.classList.remove('drag'); return; }
+    if(touches.size>2) return; }
   drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,id:e.pointerId};
   canvas.classList.add('drag');
 });
 addEventListener('pointermove',e=>{
   mouse.x=e.clientX; mouse.y=e.clientY;
+  if(touches.has(e.pointerId)){ touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&touches.size>=2){ const d=tDist(), dd=d-pinch.d; pinch.d=d; auto=null; hideHint(); camera.getWorldDirection(tmp); vel.addScaledVector(tmp,Math.max(-12,Math.min(12,dd*(mode==='ship'?.6:.12)))); return; } }
   if(lockOn){ yawV-=e.movementX*.0022; pitchV-=e.movementY*.0022; return; }
   if(!drag||e.pointerId!==drag.id) return;
   const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY;
   if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>5) drag.moved=true;
   const s=TOUCH?.005:.0032; yaw+=dx*s; pitch+=dy*s; yawV=dx*s*.15; pitchV=dy*s*.15; if(drag.moved){ auto=null; hideHint(); }
 });
+const endTouch=e=>{ if(touches.delete(e.pointerId)&&touches.size<2) pinch=null; };
+addEventListener('pointerup',endTouch); addEventListener('pointercancel',endTouch);
 addEventListener('pointerup',e=>{
   if(!drag||e.pointerId!==drag.id) return;
   if(!drag.moved) clickAt(e.clientX,e.clientY);
@@ -1866,10 +1962,14 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('keyup',e=>{ keys.delete(e.code); if(e.code==='Space') warpHeld=false; });
-addEventListener('blur',()=>{ keys.clear(); warpHeld=false; thrustBtn=0; });
+addEventListener('blur',()=>{ keys.clear(); warpHeld=false; thrustBtn=0; boostBtn=false; });
 const holdBtn=(el,v)=>{ el.addEventListener('pointerdown',e=>{e.preventDefault(); thrustBtn=v; el.classList.add('on'); auto=null; hideHint();});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{ if(thrustBtn===v) thrustBtn=0; el.classList.remove('on');})); };
 holdBtn($('thrust'),1); holdBtn($('brake'),-1);
+let boostBtn=false; { const bEl=$('boost');
+  bEl.addEventListener('pointerdown',e=>{ e.preventDefault(); boostBtn=true; bEl.classList.add('on'); auto=null; hideHint();
+    if(mode==='ship'&&!warpHeld){ warpHeld=true; boom(false); } });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>bEl.addEventListener(ev,()=>{ if(boostBtn){ boostBtn=false; warpHeld=false; } bEl.classList.remove('on'); })); }
 
 $('lookBtn').onclick=()=>{ if(lockOn){ document.exitPointerLock&&document.exitPointerLock(); return; }
   try{ const r=canvas.requestPointerLock&&canvas.requestPointerLock(); if(r&&r.catch) r.catch(()=>toast('Mouse look is not available here')); }catch(_){ toast('Mouse look is not available here'); } };
@@ -1971,6 +2071,8 @@ function layout(){
   const fd=Math.min(devicePixelRatio||1,2); fx.width=W*fd; fx.height=H*fd; fxc.setTransform(fd,0,0,fd,0,0);
 }
 addEventListener('resize',layout);
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ if(innerWidth!==W||innerHeight!==H) layout(); });
 
 /* ================= loop ================= */
 let last=performance.now(), gNow=0;
@@ -1986,7 +2088,7 @@ function frame(){
   fwd.set(0,0,-1).applyQuaternion(camera.quaternion); right.set(1,0,0).applyQuaternion(camera.quaternion); up.set(0,1,0).applyQuaternion(camera.quaternion);
 
   if(controlsOn&&!transitioning){
-    boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
+    boost=keys.has('ShiftLeft')||keys.has('ShiftRight')||boostBtn;
     const SHIPM=mode==='ship'; const acc=(SHIPM?(boost?320:130):(boost?55:20))*dt;
     const f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)+thrustBtn;
     const s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);
@@ -2055,7 +2157,7 @@ function frame(){
     camera.position.copy(pos).addScaledVector(right,camOff.x*camK).addScaledVector(up,camOff.y*camK).addScaledVector(fwd,camOff.z*camK);
     $('visor').classList.toggle('on',!SHIPM&&view==='fpp'&&controlsOn);
     const sp=ship.getWorldPosition(_galW), canBoard=controlsOn&&!transitioning&&(SHIPM||(shipDim===dim&&pos.distanceTo(sp)<14));
-    const bb=$('boardBtn'); if(bb.hidden===canBoard){ bb.hidden=!canBoard; } const lbl=SHIPM?'Step out':'Board SV-01'; if(bb.dataset.l!==lbl){ bb.dataset.l=lbl; bb.innerHTML=lbl+(TOUCH?'':' <kbd>B</kbd>'); }
+    { const be=$('boost'), bl=SHIPM?'Warp':'Boost'; if(be.dataset.l!==bl){ be.dataset.l=bl; be.textContent=bl; } } const bb=$('boardBtn'); if(bb.hidden===canBoard){ bb.hidden=!canBoard; } const lbl=SHIPM?'Step out':'Board SV-01'; if(bb.dataset.l!==lbl){ bb.dataset.l=lbl; bb.innerHTML=lbl+(TOUCH?'':' <kbd>B</kbd>'); }
     curDeep=null; if(dim===1&&controlsOn&&!transitioning){ let bq=1e9; Object.values(POI).forEach(p=>{ if(!p.deep) return; const d=pos.distanceTo(p.obj.getWorldPosition(_galW)); if(d<p.spot&&d/p.spot<bq){ bq=d/p.spot; curDeep=p; } }); }
     const db=$('deepBtn'), showD=!!curDeep||(dim>=6&&controlsOn&&!transitioning); if(db.hidden===showD) db.hidden=!showD;
     const dl=curDeep?DEEP_ENTER[curDeep.deep]:dim>=6?DEEP[dim].leave:''; if(db.dataset.l!==dl){ db.dataset.l=dl; db.innerHTML=dl+(TOUCH?'':' <kbd>Enter</kbd>'); }
@@ -2202,3 +2304,5 @@ camera.position.copy(pos);
 frame();
 })();
 </script>
+</body>
+</html>
