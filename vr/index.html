@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Virtual Reality, Up Close</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a camera that walks forward. Full-bleed photos, one serif voice, small sans captions, lots of black space. */
+:root{
+  --night:#0c0b0a;      /* page ground, warm black from the hero photo */
+  --night-2:#161412;    /* raised panels */
+  --paper:#f3eee6;      /* primary text */
+  --dust:#a59d92;       /* secondary text */
+  --line:rgba(243,238,230,.16);
+  --brass:#d8a868;      /* the one accent: the warm light on the headset */
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gutR:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{background:var(--night);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{padding-left:max(24px,var(--gut));padding-right:max(24px,var(--gutR));max-width:1440px;margin:0 auto}
+@media (min-width:900px){.wrap{padding-left:max(56px,var(--gut));padding-right:max(56px,var(--gutR))}}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dust)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(44px,6.4vw,104px);line-height:.95}
+h2 em,h1 em{font-style:italic}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,238,230,.55);background:transparent;padding:12px 22px;border-radius:999px;font-size:14px;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:var(--paper);color:var(--night)}
+.btn.solid{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.btn.solid:hover{background:var(--brass);border-color:var(--brass)}
+
+/* ---------- NAV ---------- */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:calc(env(safe-area-inset-top,0px) + 22px) max(24px,var(--gutR)) 22px max(24px,var(--gut));font-size:13px;transition:background .4s,backdrop-filter .4s}
+@media (min-width:900px){nav.top{padding-left:max(56px,var(--gut));padding-right:max(56px,var(--gutR))}}
+nav.top.solid{background:rgba(12,11,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.top .mark{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
+nav.top .links{display:flex;gap:30px}
+nav.top .links a{text-decoration:none;opacity:.85}
+nav.top .links a:hover{opacity:1;color:var(--brass)}
+nav.top .btn{padding:9px 18px;font-size:13px}
+@media (max-width:820px){nav.top .links{display:none}}
+
+/* ---------- HERO: push into the lens ---------- */
+.hero{position:relative;height:240vh}
+.hero .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero .cam{position:absolute;inset:0;will-change:transform}
+.hero .cam img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.4) 0%,rgba(12,11,10,0) 24%,rgba(12,11,10,0) 45%,rgba(12,11,10,.78) 100%);pointer-events:none}
+.hero .black{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(36px,7vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;will-change:transform,opacity}
+.hero h1{font-size:clamp(58px,9.2vw,150px);line-height:.9;max-width:11ch}
+.hero h1>span{display:block}
+@keyframes rise{from{transform:translateY(40%)}to{transform:none}}
+.hero .eyebrow{margin-bottom:20px;color:rgba(243,238,230,.8)}
+.hero .side{max-width:310px;font-size:14px;color:rgba(243,238,230,.85);text-align:right}
+.hero .side .eyebrow{margin:18px 0 0;font-size:11px}
+@media (max-width:700px){.hero .side{text-align:left}}
+.hero .through{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none}
+.hero .through h2{font-size:clamp(48px,8vw,128px)}
+.hero .through p{margin-top:16px;color:var(--dust);font-size:15px}
+.credit{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.hero .credit{position:absolute;right:max(24px,var(--gutR));top:50%;writing-mode:vertical-rl}
+@media (max-width:700px){.hero .credit{display:none}}
+
+/* ---------- INTRO ---------- */
+.intro{padding-block:clamp(90px,14vh,160px)}
+.intro .lead{font-family:var(--serif);font-size:clamp(30px,3.6vw,56px);line-height:1.12;max-width:24ch;text-wrap:balance}
+.intro .lead em{color:var(--brass)}
+.intro .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(56px,9vh,96px)}
+.intro figure{margin:0;position:relative}
+.intro figure img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:4px}
+.intro figcaption{margin-top:10px}
+.trio{display:grid;gap:28px}
+.trio div{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:150px 1fr;gap:16px}
+.trio h3{font-size:30px}
+.trio p{color:var(--dust);font-size:15px}
+.spectrum{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.spectrum div{padding:16px 18px;border-right:1px solid var(--line);display:block}
+.spectrum div:last-child{border-right:0;background:rgba(216,168,104,.1)}
+.spectrum b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.spectrum span{font-size:13px;color:var(--dust)}
+@media (max-width:860px){.intro .grid{grid-template-columns:1fr}.trio div{grid-template-columns:1fr;gap:4px}.spectrum{grid-template-columns:1fr}.spectrum div{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- WORLDS: walk through seven rooms ---------- */
+.worlds{position:relative}
+.worlds .head{padding-block:clamp(40px,8vh,90px) clamp(40px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.worlds .head p{max-width:40ch;color:var(--dust)}
+.track{position:relative;height:calc(7 * 130vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.layer{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 0)}
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.layer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,10,.82) 0%,rgba(12,11,10,.45) 42%,rgba(12,11,10,0) 70%),linear-gradient(0deg,rgba(12,11,10,.6),rgba(12,11,10,0) 40%)}
+.panel{position:absolute;left:0;right:0;bottom:0;top:0;z-index:10;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.panel .in{max-width:600px}
+.w-text{position:absolute;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);max-width:600px}
+.w-text.on{opacity:1;transform:none;position:relative}
+.w-text .eyebrow{color:var(--brass)}
+.w-text h3{font-size:clamp(40px,5.2vw,84px);line-height:.95;margin:14px 0 18px}
+.w-text p.body{font-size:clamp(15px,1.15vw,18px);color:rgba(243,238,230,.85);max-width:44ch}
+.stat{margin-top:clamp(26px,4vh,44px);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;max-width:520px}
+.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(64px,7vw,116px);line-height:.85;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--paper);max-width:24ch}
+.src{display:block;margin-top:12px;font-size:11px;color:var(--dust);letter-spacing:.02em}
+.rail{position:absolute;right:max(24px,var(--gutR));top:50%;transform:translateY(-50%);display:grid;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:11}
+.rail button{background:none;border:0;padding:4px 0;text-align:right;color:rgba(243,238,230,.4);display:flex;align-items:center;justify-content:flex-end;gap:10px;letter-spacing:inherit;text-transform:inherit;font-size:inherit}
+.rail button i{display:block;width:18px;height:1px;background:currentColor;transition:width .4s}
+.rail button.on{color:var(--paper)}
+.rail button.on i{width:46px;background:var(--brass)}
+.stage .credit{position:absolute;right:max(24px,var(--gutR));bottom:clamp(20px,4vh,36px);z-index:11}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--brass);width:0;z-index:11}
+@media (max-width:820px){
+  .rail{top:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 84px);right:auto;left:max(24px,var(--gut));transform:none;display:flex;gap:6px}
+  .rail button span{display:none}.rail button i{width:14px}.rail button.on i{width:34px}
+  .layer::after{background:linear-gradient(0deg,rgba(12,11,10,.94) 0%,rgba(12,11,10,.7) 45%,rgba(12,11,10,.1) 75%)}
+  .panel{justify-content:flex-end;padding-bottom:56px}
+}
+
+/* ---------- INSIDE THE HEADSET ---------- */
+section.block{padding-block:clamp(90px,14vh,170px)}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,110px);align-items:start}
+.split > *{min-width:0}
+.systems{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+.systems div{border-top:1px solid var(--line);padding:22px 0 26px}
+.systems h3{font-size:28px;margin-bottom:8px}
+.systems p{color:var(--dust);font-size:15px}
+.systems .k{font-variant-numeric:tabular-nums;color:var(--brass);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:10px}
+.hero{--hx:.60}
+@media (max-width:700px){.hero{--hx:.30}.hero .cam img{object-position:30% 40%}}
+@media (max-width:860px){.sticky-note{position:static}.split{grid-template-columns:1fr}.systems{grid-template-columns:1fr}}
+.sticky-note{position:sticky;top:120px}
+.sticky-note p{color:var(--dust);margin-top:22px;max-width:36ch}
+
+/* ---------- TIMELINE ---------- */
+.timeline{border-top:1px solid var(--line)}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.tl-ctrl{display:flex;gap:10px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center}
+.round:hover{border-color:var(--paper)}
+.round svg{width:18px;height:18px}
+.tl{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}
+.tl::-webkit-scrollbar{display:none}
+.tl article{flex:0 0 clamp(240px,26vw,340px);scroll-snap-align:start;border-left:1px solid var(--line);padding:0 28px 8px 22px}
+.tl .yr{font-family:var(--serif);font-size:clamp(56px,6vw,92px);line-height:1;font-variant-numeric:tabular-nums}
+.tl .era{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);min-height:16px;margin:10px 0 18px}
+.tl h3{font-size:26px;margin-bottom:6px}
+.tl p{color:var(--dust);font-size:14px;max-width:30ch}
+
+/* ---------- MARKET ---------- */
+.market{background:var(--night-2)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.nums div{padding:28px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
+.nums div:last-child{border-right:0;margin-right:0}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(64px,8vw,132px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:14px;color:var(--dust);max-width:28ch}
+.market .src{margin-top:40px}
+@media (max-width:820px){.nums{grid-template-columns:1fr}.nums div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:28px}}
+
+/* ---------- SPACEVERSE ---------- */
+.sv-card{position:relative;display:block;border-radius:6px;overflow:hidden;margin-top:48px;border:1px solid var(--line);background:#000;text-align:left;padding:0;width:100%}
+.sv-card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.sv-card:hover img{transform:scale(1.03)}
+.sv-card .lbl{position:absolute;left:0;right:0;bottom:0;padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0))}
+.sv-card .lbl h3{font-size:clamp(30px,3.4vw,52px)}
+.sv-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.sv-meta div{border-top:1px solid var(--line);padding-top:16px}
+.sv-meta b{display:block;font-weight:500;margin-bottom:4px}
+.sv-meta p{color:var(--dust);font-size:14px}
+@media (max-width:820px){.sv-meta{grid-template-columns:1fr}}
+
+/* ---------- ENDING ---------- */
+.ending{position:relative;min-height:90vh;display:grid;align-items:center;overflow:hidden}
+.ending img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.ending::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(12,11,10,.2),rgba(12,11,10,.9) 75%)}
+.ending .wrap{position:relative;z-index:1;text-align:center;padding-block:120px}
+.ending h2{font-size:clamp(48px,7.4vw,124px);max-width:14ch;margin:20px auto 0}
+.ending .acts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding-block:56px 64px;font-size:13px;color:var(--dust)}
+footer .cols{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+footer h4{font-family:var(--sans);font-weight:500;color:var(--paper);font-size:13px;margin:0 0 14px;letter-spacing:.04em}
+footer ol,footer ul{margin:0;padding-left:18px;display:grid;gap:6px}
+footer ul{list-style:none;padding:0}
+@media (max-width:820px){footer .cols{grid-template-columns:1fr}}
+
+/* ---------- PRESENTER ---------- */
+.deck{position:fixed;inset:0;z-index:100;background:var(--night);display:flex;flex-direction:column}
+.deck-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;min-height:0}
+.deck-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;position:relative;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top,0px) + clamp(40px,7vh,80px)) max(28px,var(--gutR)) clamp(30px,5vh,60px) max(28px,var(--gut));display:flex;flex-direction:column}
+@media (min-width:900px){.slide{padding-left:max(80px,var(--gut));padding-right:max(80px,var(--gutR))}}
+.slide .s-eye{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.slide h2{font-size:clamp(40px,5.4vw,88px);margin:14px 0 0;max-width:20ch}
+.slide .s-body{margin-top:clamp(24px,4vh,48px);flex:1;min-height:0}
+.slide p,.slide li{font-size:clamp(15px,1.25vw,20px);color:rgba(243,238,230,.82)}
+.sg{display:grid;gap:0 36px}
+.sg > div{border-top:1px solid var(--line);padding:18px 0 22px;min-width:0}
+.sg h3{font-size:clamp(24px,2vw,34px);margin-bottom:6px}
+.sg p{font-size:clamp(14px,1.05vw,17px);color:var(--dust)}
+.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:1fr 1fr}
+@media (max-width:820px){.c3,.c4,.c2{grid-template-columns:1fr}}
+.slide.photo{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,64px);align-items:stretch}
+.slide.photo .ph{border-radius:4px;overflow:hidden;min-height:260px}
+.slide.photo .ph img{width:100%;height:100%;object-fit:cover}
+.slide.photo > div{min-width:0;display:flex;flex-direction:column}
+@media (max-width:820px){.slide.photo{display:flex}.slide.photo .ph{order:-1;height:34vh;flex:0 0 auto;margin-bottom:24px}}
+.title-slide{justify-content:flex-end;padding-bottom:clamp(60px,10vh,120px)}
+.title-slide .bg{position:absolute;inset:0;z-index:0}
+.title-slide .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.title-slide .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,10,.9),rgba(12,11,10,.1) 70%)}
+.title-slide > *:not(.bg){position:relative;z-index:1}
+.title-slide h2{font-size:clamp(64px,10vw,170px);line-height:.88}
+.big{font-family:var(--serif);font-size:clamp(60px,7vw,120px);line-height:.88;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block}
+.s-tl{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.s-tl > div{border-left:1px solid var(--line);padding:0 14px 0 14px;min-width:0}
+.s-tl b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.6vw,46px);display:block;line-height:1}
+.s-tl h3{font-size:clamp(18px,1.4vw,24px);margin:14px 0 4px}
+.s-tl p{font-size:clamp(12px,.9vw,15px);color:var(--dust)}
+@media (max-width:820px){.s-tl{grid-template-columns:1fr 1fr;gap:20px 0}}
+.s-refs{display:grid;gap:10px;padding-left:22px;margin:0}
+.s-refs li{font-size:clamp(13px,1vw,16px);color:var(--dust)}
+.s-no{position:absolute;right:max(28px,var(--gutR));top:calc(env(safe-area-inset-top,0px) + 24px);font-size:12px;color:var(--dust);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.deck-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);
+  padding:14px max(24px,var(--gutR)) calc(env(safe-area-inset-bottom,0px) + 14px) max(24px,var(--gut))}
+.deck-bar .ctr{font-size:13px;color:var(--dust);font-variant-numeric:tabular-nums}
+.deck-bar .grp{display:flex;gap:10px;align-items:center}
+.deck-prog{height:2px;background:var(--line)}
+.deck-prog i{display:block;height:100%;background:var(--brass);width:0;transition:width .4s}
+
+/* ---------- SPACEVERSE OVERLAY ---------- */
+.svbox{position:fixed;inset:0;z-index:110;background:#000}
+.svbox iframe{width:100%;height:100%;border:0;display:block}
+.svbox .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,var(--gutR));z-index:2;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 16px;font-size:13px;color:#fff}
+
+/* ---------- STEP INSIDE: real 360 viewer ---------- */
+.pano-head{padding-block:clamp(90px,14vh,160px) clamp(40px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.pano-head p{max-width:42ch;color:var(--dust)}
+.pv{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.pv.drag{cursor:grabbing}
+.pv:focus-visible{outline-offset:-3px}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pv-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,10,.5),rgba(12,11,10,0) 22%,rgba(12,11,10,0) 58%,rgba(12,11,10,.78))}
+.pv-compass{position:absolute;top:clamp(84px,12vh,110px);left:50%;transform:translateX(-50%);width:min(440px,72vw);height:40px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.pv-strip{position:absolute;top:0;left:0;height:24px;will-change:transform}
+.pv-strip i{position:absolute;top:0;width:1px;height:6px;background:rgba(243,238,230,.55)}
+.pv-strip i.M{height:11px;background:var(--paper)}
+.pv-strip span{position:absolute;top:13px;transform:translateX(-50%);font-size:10px;letter-spacing:.16em;color:rgba(243,238,230,.85)}
+.pv-strip span.c{color:var(--brass)}
+.pv-compass b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-weight:500;font-size:10px;letter-spacing:.14em;color:var(--brass);font-variant-numeric:tabular-nums}
+.pv-compass::after{content:"";position:absolute;left:50%;top:0;width:1px;height:14px;background:var(--brass)}
+.pv-cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;opacity:.7}
+.pv-cross::before,.pv-cross::after{content:"";position:absolute;background:var(--paper)}
+.pv-cross::before{left:10.5px;top:0;width:1px;height:22px}
+.pv-cross::after{top:10.5px;left:0;height:1px;width:22px}
+.pv-title{position:absolute;left:max(24px,var(--gut));bottom:clamp(100px,15vh,130px);pointer-events:none;max-width:min(640px,80vw)}
+@media (min-width:900px){.pv-title{left:max(56px,var(--gut))}}
+.pv-title .eyebrow{color:var(--brass)}
+.pv-title h3{font-size:clamp(38px,4.6vw,76px);line-height:.95;margin-top:12px}
+.pv-bar{position:absolute;left:max(24px,var(--gut));right:max(24px,var(--gutR));bottom:clamp(22px,4vh,36px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media (min-width:900px){.pv-bar{left:max(56px,var(--gut));right:max(56px,var(--gutR))}}
+.pv-tabs,.pv-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pv-tabs button{border:1px solid rgba(243,238,230,.4);background:rgba(12,11,10,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:9px 16px;font-size:13px;transition:background .3s,color .3s,border-color .3s}
+.pv-tabs button:hover{border-color:var(--paper)}
+.pv-tabs button.on{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.pv-acts .btn{white-space:nowrap;padding:9px 18px;font-size:13px;background:rgba(12,11,10,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pv-acts .btn.solid{background:var(--brass);border-color:var(--brass);color:var(--night)}
+.pv-pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;will-change:transform;transition:opacity .3s}
+.pin i{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--brass);border:2px solid var(--paper);animation:ping 2.2s infinite}
+.pin span{display:block;background:rgba(12,11,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:12px;letter-spacing:.04em;color:var(--paper);max-width:240px;white-space:nowrap}
+.pin span em{display:none;font-style:normal;white-space:normal;color:var(--dust);margin-top:4px;line-height:1.45;letter-spacing:0}
+.pin:hover span em,.pin.open span em,.pin:focus-visible span em{display:block}
+.pin:hover span,.pin.open span{white-space:normal;width:240px}
+.pv-hint{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);pointer-events:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:rgba(12,11,10,.5);border:1px solid var(--line);border-radius:999px;padding:9px 16px;white-space:nowrap;transition:opacity .6s}
+.pv-hint b{display:inline-block;animation:nudge 1.6s ease-in-out infinite;font-weight:400;margin:0 6px}
+.pv-hint b:last-child{animation-direction:reverse}
+@keyframes nudge{50%{transform:translateX(-5px)}}
+.pv-hint.gone{opacity:0}
+.pv-credit{position:absolute;right:max(24px,var(--gutR));top:50%;transform:translateY(-50%);writing-mode:vertical-rl;pointer-events:none}
+.pv-exit{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px,var(--gutR));z-index:3;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:9px 16px}
+.pv-toast{position:absolute;left:50%;bottom:calc(clamp(22px,4vh,36px) + 64px);transform:translateX(-50%);background:rgba(12,11,10,.85);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:13px;color:var(--paper);max-width:min(420px,86vw);text-align:center}
+.pv-title,.pv-credit,.pv-compass{text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.pv.vr{position:fixed;inset:0;z-index:150;height:auto;cursor:default}
+.pv.vr .pv-bar,.pv.vr .pv-pins,.pv.vr .pv-compass,.pv.vr .pv-title,.pv.vr .pv-hint,.pv.vr .pv-shade,.pv.vr .pv-credit,.pv.vr .pv-cross,.pv.vr .pv-toast{display:none}
+.pv.vr::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#000}
+@media (max-width:820px){
+  .pv-credit{writing-mode:horizontal-tb;transform:none;top:calc(clamp(84px,12vh,110px) + 48px);right:auto;left:50%;translate:-50% 0;white-space:nowrap}
+  .pv-title{bottom:auto;top:calc(clamp(84px,12vh,110px) + 76px)}
+  .pv-title h3{font-size:34px}
+  .pv-shade{background:linear-gradient(180deg,rgba(12,11,10,.72),rgba(12,11,10,.35) 34%,rgba(12,11,10,0) 52%,rgba(12,11,10,0) 62%,rgba(12,11,10,.8))}
+  .pv-bar{flex-direction:column;align-items:stretch}
+  .pv-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pv-tabs::-webkit-scrollbar{display:none}
+  .pv-tabs button{flex:0 0 auto}
+  .pv-acts .btn{flex:1;justify-content:center}
+  .pin span{max-width:180px}.pin:hover span,.pin.open span{width:200px}
+}
+
+/* ---------- MOTION ---------- */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.76,0,.24,1);animation:cfail 0s 4.5s forwards}
+.curtain.done{transform:translateY(-100%)}
+@keyframes cfail{to{transform:translateY(-100%)}}
+.curtain .c-in{display:flex;flex-direction:column;align-items:center;gap:16px}
+.curtain .c-mark{font-family:var(--serif);font-size:clamp(34px,4vw,56px);line-height:1.1;overflow:hidden}
+.curtain .c-mark span{display:inline-block;animation:up 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes up{from{transform:translateY(105%)}}
+.curtain .c-bar{width:180px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.curtain .c-bar i{position:absolute;inset:0;background:var(--brass);transform-origin:left;transform:scaleX(0)}
+.curtain .c-num{font-size:11px;letter-spacing:.24em;color:var(--dust);font-variant-numeric:tabular-nums}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .12em 0;margin:0 -.1em -.12em 0}
+.ch,.tc{display:inline-block}
+.hero h1 .ch{transform:translateY(108%) rotate(4deg);transform-origin:left bottom;transition:transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:calc(.12s + var(--i) * 26ms)}
+body.ready .hero h1 .ch{transform:none}
+.hero .copy .eyebrow,.hero .side{opacity:0;transform:translateY(14px);transition:opacity 1s .5s,transform 1.2s cubic-bezier(.16,1,.3,1) .5s}
+body.ready .hero .copy .eyebrow,body.ready .hero .side{opacity:1;transform:none}
+.hero .par{position:absolute;inset:-3%;will-change:transform}
+.hero .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px circle at var(--gx,62%) var(--gy,38%),rgba(216,168,104,.17),transparent 62%);mix-blend-mode:screen;opacity:0;transition:opacity 1.4s .6s}
+body.ready .hero .glow{opacity:1}
+.hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s 1.1s}
+body.ready .hud{opacity:1}
+.hud > div{position:absolute;inset:0}
+.hud .box{position:absolute;scale:1.35;transition:scale 1.3s cubic-bezier(.16,1,.3,1) 1.1s}
+body.ready .hud .box{scale:1}
+.hud .box i{position:absolute;width:16px;height:16px;border:0 solid var(--brass)}
+.hud .box i:nth-child(1){left:0;top:0;border-width:1.5px 0 0 1.5px}
+.hud .box i:nth-child(2){right:0;top:0;border-width:1.5px 1.5px 0 0}
+.hud .box i:nth-child(3){left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+.hud .box i:nth-child(4){right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.hud .sc{position:absolute;left:6%;right:6%;height:1px;top:0;background:linear-gradient(90deg,transparent,rgba(216,168,104,.85),transparent);animation:scan 2.8s ease-in-out infinite}
+@keyframes scan{50%{top:100%}}
+.hud .tag{position:absolute;left:0;bottom:calc(100% + 8px);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);white-space:nowrap}
+.hud .read{position:absolute;left:0;top:calc(100% + 8px);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,238,230,.8);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud .dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--brass);animation:ping 2.2s infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(216,168,104,.7)}to{box-shadow:0 0 0 16px rgba(216,168,104,0)}}
+@media (max-width:700px){.hud .read{display:none}}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+.sw .wd>span{display:inline-block;transform:translateY(112%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 55ms)}
+.sw.in .wd>span{transform:none}
+.ln{position:relative;border-top-color:transparent!important}
+.ln::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.5s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 90ms)}
+.ln.in::before{transform:none}
+.lnv{position:relative;border-left-color:transparent!important}
+.lnv::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--line);transform:scaleY(0);transform-origin:top;transition:transform 1.4s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 90ms)}
+.lnv.in::before{transform:none}
+.intro .lead .wd{opacity:.16;transition:opacity .45s}
+.intro .lead .wd.lit{opacity:1}
+.intro figure .ph{overflow:hidden;border-radius:4px;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.76,0,.24,1)}
+.intro figure.in .ph{clip-path:inset(0 0 0 0)}
+.intro figure .ph img{border-radius:0;will-change:transform}
+.systems .k{white-space:pre}
+
+.w-text .eyebrow .ix{color:var(--paper)}
+.w-text .wd>span{display:inline-block;transform:translateY(112%);transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(.08s + var(--i,0) * 55ms)}
+.w-text.on .wd>span{transform:none}
+.w-text .eyebrow,.w-text .body,.w-text .stat,.w-text .src{opacity:0;transform:translateY(18px);transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1)}
+.w-text.on .eyebrow,.w-text.on .body,.w-text.on .stat,.w-text.on .src{opacity:1;transform:none}
+.w-text.on .body{transition-delay:.25s}.w-text.on .stat{transition-delay:.38s}.w-text.on .src{transition-delay:.5s}
+.w-text .stat{position:relative;border-top-color:transparent}
+.w-text .stat::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:rgba(243,238,230,.32);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.16,1,.3,1) .4s}
+.w-text.on .stat::before{transform:none}
+.vf{position:absolute;top:clamp(88px,13vh,120px);left:clamp(20px,2.6vw,40px);right:clamp(20px,2.6vw,40px);bottom:clamp(54px,8vh,72px);z-index:9;pointer-events:none}
+.vf i{position:absolute;width:22px;height:22px;border:0 solid rgba(243,238,230,.55)}
+.vf i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px;--x:-1;--y:-1}
+.vf i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0;--x:1;--y:-1}
+.vf i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px;--x:-1;--y:1}
+.vf i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0;--x:1;--y:1}
+.vf.pulse i{animation:vfp 1s cubic-bezier(.16,1,.3,1)}
+@keyframes vfp{from{opacity:0;transform:translate(calc(var(--x) * 26px),calc(var(--y) * 26px))}}
+.vf .rd{position:absolute;right:0;top:-22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.6);font-variant-numeric:tabular-nums}
+.vf .rd b{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brass);margin-right:8px;vertical-align:1px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.wlens{position:absolute;inset:0;z-index:9;pointer-events:none;clip-path:circle(0px at 50% 50%);overflow:hidden}
+.wlens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.22) saturate(1.12) contrast(1.04)}
+.wring{position:absolute;left:0;top:0;z-index:9;pointer-events:none;border:1px solid rgba(243,238,230,.75);border-radius:50%;opacity:0}
+.wring::before,.wring::after{content:"";position:absolute;background:rgba(243,238,230,.85)}
+.wring::before{left:50%;top:-6px;width:1px;height:12px}
+.wring::after{top:50%;left:-6px;height:1px;width:12px}
+@media (max-width:820px){.vf{display:none}}
+@media (max-width:820px),(pointer:coarse){.wlens,.wring{display:none}}
+
+.sv-card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.13),transparent 52%);opacity:0;transition:opacity .4s}
+.sv-card:hover .glare{opacity:1}
+.ending img{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.18) translate(-2%,-1.5%)}}
+nav.top .links a{position:relative}
+nav.top .links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+nav.top .links a:hover::after{transform:scaleX(1);transform-origin:left}
+@media (pointer:fine){.tl{cursor:grab;user-select:none}}
+@media (max-width:860px){.sticky-note{position:static}}
+
+@media (prefers-reduced-motion:reduce){
+  .curtain{display:none}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div class="c-in"><div class="c-mark"><span>Virtual Reality</span></div><div class="c-bar"><i id="cBar"></i></div><div class="c-num" id="cNum">000</div></div></div>
+
+<nav class="top" id="nav">
+  <a class="mark" href="#top">Virtual Reality</a>
+  <div class="links"><a href="#worlds">Seven worlds</a><a href="#step">Step inside</a><a href="#inside">How it works</a><a href="#market">Market</a><a href="#spaceverse">SpaceVerse</a></div>
+  <button class="btn" type="button" data-present>Start presentation</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stick">
+    <div class="cam" id="cam"><div class="par" id="par"><img src="img/hero.jpg" alt="A man in a VR headset throws a punch in a dark room lit by strip lights" id="heroImg">
+      <div class="hud" aria-hidden="true"><div id="hudIn">
+        <div class="box" id="hb1"><i></i><i></i><i></i><i></i><b class="sc"></b><span class="tag">Headset &middot; 6DoF</span><span class="read" id="hr1">Yaw 0.0&deg; Pitch 0.0&deg;</span></div>
+        <div class="box" id="hb2"><i></i><i></i><i></i><i></i><span class="tag">Controller R &middot; tracked</span><span class="read" id="hr2">90 Hz</span></div>
+        <div class="dot" id="hdot"></div>
+      </div></div>
+    </div></div>
+    <div class="shade"></div>
+    <div class="glow"></div>
+    <div class="copy wrap" id="heroCopy">
+      <div>
+        <div class="eyebrow">ECOM ESE &middot; Parth Agrawal</div>
+        <h1><span>The world, <em>rebuilt</em></span><span>around you.</span></h1>
+      </div>
+      <div class="side">From living rooms to operating theatres, virtual reality now puts people inside the work.<div class="eyebrow">Scroll to step inside &darr;</div></div>
+    </div>
+    <div class="black" id="heroBlack"></div>
+    <div class="through" id="heroThrough"><div><div class="eyebrow">Through the lens</div><h2>Seven worlds,<br><em>one headset.</em></h2><p>Keep scrolling. Every photo below is real.</p></div></div>
+    <div class="credit">Photo: Shvets Production / Pexels</div>
+  </div>
+</header>
+
+<section class="intro wrap" id="what">
+  <div class="eyebrow" style="margin-bottom:28px">What virtual reality is</div>
+  <p class="lead">A screen in front of each eye, sensors that follow every turn of your head, and a computer drawing a new world <em>ninety times a second.</em> Your brain does the rest.</p>
+  <div class="grid">
+    <figure><div class="ph"><img src="img/what.jpg" alt="A man in a yellow jacket wearing a white standalone VR headset in a park" loading="lazy"></div><figcaption class="credit">Photo: Eren Li / Pexels</figcaption></figure>
+    <div>
+      <div class="trio">
+        <div><h3>Immersion</h3><p>You feel present in the place, because it moves when you move.</p></div>
+        <div><h3>Interaction</h3><p>You grab, point and build with your hands, in real time.</p></div>
+        <div><h3>Imagination</h3><p>You can stand somewhere that does not exist, or could never be reached.</p></div>
+      </div>
+      <div class="eyebrow" style="margin:44px 0 0">Where VR sits</div>
+      <div class="spectrum">
+        <div><b>AR</b><span>Digital layers on the real world. Pok&eacute;mon GO, IKEA Place.</span></div>
+        <div><b>MR</b><span>Digital objects that react to your room. Apple Vision Pro.</span></div>
+        <div><b>VR</b><span>The real world is blocked out completely. Meta Quest.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="worlds" id="worlds">
+  <div class="head wrap">
+    <div><div class="eyebrow" style="margin-bottom:18px">Where it is used</div><h2>Seven <em>worlds</em></h2></div>
+    <p>Games were the start. Today the same headset trains surgeons, sells homes and fills concert halls. Scroll to walk through each one.</p>
+  </div>
+  <div class="track" id="track">
+    <div class="stage" id="stage">
+      <div id="layers"></div>
+      <div class="wlens" id="wLens" aria-hidden="true"><img alt="" id="wLensImg"></div><div class="wring" id="wRing" aria-hidden="true"></div>
+      <div class="vf" id="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rd"><b></b>Live &middot; 90 Hz &middot; 6DoF</span></div>
+      <div class="panel wrap"><div class="in" id="texts"></div></div>
+      <div class="rail" id="rail" aria-label="Worlds"></div>
+      <div class="credit" id="wCredit"></div>
+      <div class="prog" id="wProg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pano" id="step">
+  <div class="pano-head wrap">
+    <div><div class="eyebrow" style="margin-bottom:18px">Now it is your turn</div><h2>Step <em>inside.</em></h2></div>
+    <p>Three real 360&deg; photographs. Drag to look around, or turn your phone. Put a phone in any cardboard viewer and press VR mode.</p>
+  </div>
+  <div class="pv" id="pv" tabindex="0" aria-label="360 degree photo viewer. Drag or use the arrow keys to look around.">
+    <canvas id="pvc"></canvas>
+    <div class="pv-shade"></div>
+    <div class="pv-pins" id="pvPins"></div>
+    <div class="pv-compass" aria-hidden="true"><div class="pv-strip" id="pvStrip"></div><b id="pvDeg">000&deg;</b></div>
+    <div class="pv-cross" aria-hidden="true"></div>
+    <div class="pv-title"><div class="eyebrow" id="pvKicker">Meet</div><h3 id="pvName">A concert hall</h3></div>
+    <div class="pv-hint" id="pvHint"><b>&larr;</b> Drag to look around <b>&rarr;</b></div>
+    <div class="credit pv-credit" id="pvCredit"></div>
+    <div class="pv-bar">
+      <div class="pv-tabs" id="pvTabs" role="tablist" aria-label="Places"></div>
+      <div class="pv-acts"><button class="btn" type="button" id="pvGyro" hidden>Look with phone</button><button class="btn" type="button" id="pvVR">VR mode</button><button class="btn solid" type="button" id="pvXR" hidden>Enter VR</button></div>
+    </div>
+    <div class="pv-toast" id="pvToast" hidden></div>
+    <button class="btn pv-exit" type="button" id="pvExit" hidden>Exit VR mode</button>
+  </div>
+</section>
+
+<section class="block wrap" id="inside">
+  <div class="split">
+    <div class="sticky-note">
+      <div class="eyebrow" style="margin-bottom:18px">How it works</div>
+      <h2>Inside the <em>headset</em></h2>
+      <p>Six systems run at once. If any one of them lags by more than about 20 milliseconds, your stomach notices before your eyes do.</p>
+    </div>
+    <div class="systems">
+      <div><span class="k">See</span><h3>Display and optics</h3><p>Two high-resolution screens, one per eye, behind lenses. The small difference between the two images creates depth.</p></div>
+      <div><span class="k">Follow</span><h3>Tracking in 6DoF</h3><p>Cameras and motion sensors follow your head in six directions: three for position, three for rotation.</p></div>
+      <div><span class="k">Touch</span><h3>Input</h3><p>Controllers, hand tracking and eye tracking let you grab, point and choose.</p></div>
+      <div><span class="k">Draw</span><h3>Rendering</h3><p>A processor draws every frame at 72 to 120 Hz, fast enough that the world never seems to stutter.</p></div>
+      <div><span class="k">Hear</span><h3>Spatial audio</h3><p>Sound changes with the direction of your head, so a voice comes from where a person stands.</p></div>
+      <div><span class="k">Feel</span><h3>Haptics</h3><p>Vibration and force feedback add a sense of touch to every hit, click and catch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block timeline wrap" id="history">
+  <div class="tl-head">
+    <div><div class="eyebrow" style="margin-bottom:18px">A short history</div><h2>From stereoscope to <em>spatial computing</em></h2></div>
+    <div class="tl-ctrl"><button class="round" type="button" id="tlPrev" aria-label="Earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button class="round" type="button" id="tlNext" aria-label="Later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="tl" id="tl" tabindex="0" aria-label="Timeline"></div>
+</section>
+
+<section class="block market" id="market">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:18px">The market in 2025</div>
+    <h2>Headsets are shrinking <em>into glasses</em></h2>
+    <div class="nums">
+      <div><b>+44.4%</b><span>growth in global XR device shipments in 2025</span></div>
+      <div><b>&minus;42%</b><span>fall in Meta Quest headset shipments, as buyers move to glasses</span></div>
+      <div><b>~45K</b><span>Apple Vision Pro units shipped in 2025, down from about 390K in 2024</span></div>
+    </div>
+    <span class="src">Sources: IDC Worldwide Quarterly AR/VR Headset Tracker, March 2026; The Register, January 2026. XR covers VR and MR headsets and smart glasses.</span>
+  </div>
+</section>
+
+<section class="block wrap" id="spaceverse">
+  <div class="tl-head" style="margin:0">
+    <div><div class="eyebrow" style="margin-bottom:18px">Built for this presentation</div><h2>Space<em>Verse</em></h2></div>
+    <p style="max-width:40ch;color:var(--dust)">My own VR-style experience: a three.js universe of planets, galaxies and a black hole that you fly through in the browser.</p>
+  </div>
+  <button class="sv-card" type="button" data-sv aria-label="Launch SpaceVerse">
+    <img src="img/spaceverse.jpg" alt="SpaceVerse: a ringed planet, galaxies and a black hole floating in space around a launch button" loading="lazy">
+    <span class="lbl"><h3>Launch SpaceVerse</h3><span class="btn solid">Enter fullscreen &rarr;</span></span>
+  </button>
+  <div class="sv-meta">
+    <div><b>Built with three.js</b><p>Real-time 3D in a single HTML file. No app to install.</p></div>
+    <div><b>Fly with mouse or touch</b><p>Drag to look around, scroll to move, with sound on for the full effect.</p></div>
+    <div><b>Live on the web</b><p><a href="https://parthagrawal020908.github.io/spaceverse/" target="_blank" rel="noopener">parthagrawal020908.github.io/spaceverse</a></p></div>
+  </div>
+</section>
+
+<section class="ending" id="end">
+  <img src="img/shop.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="eyebrow">One question</div>
+    <h2>Would you still shop from a <em>flat photo?</em></h2>
+    <div class="acts"><button class="btn solid" type="button" data-present>Start presentation</button><button class="btn" type="button" data-sv>Launch SpaceVerse</button></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Photography</h4>
+      <ul id="credits"></ul>
+      <p style="margin-top:14px">Photos from Pexels, free to use under the Pexels license. 360&deg; panoramas from Poly Haven, CC0.</p>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <ol id="sources"></ol>
+      <p style="margin-top:24px">ECOM ESE presentation by Parth Agrawal, December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="deck" id="deck" hidden role="dialog" aria-label="Presentation">
+  <div class="deck-track" id="deckTrack"></div>
+  <div class="deck-prog"><i id="deckProg"></i></div>
+  <div class="deck-bar">
+    <button class="btn" type="button" id="deckClose">Close</button>
+    <span class="ctr" id="deckCtr">1 / 12</span>
+    <div class="grp">
+      <button class="round" type="button" id="dPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="round" type="button" id="dNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="svbox" id="svbox" hidden><button class="close" type="button" id="svClose">Close SpaceVerse</button></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* always open at the top: never restore an old scroll position */
+try{ history.scrollRestoration='manual'; }catch(e){}
+const toTop=()=>{ if(location.hash&&location.hash!=='#top'&&location.hash!=='#present') return; scrollTo(0,0); };
+toTop(); addEventListener('load',toTop); addEventListener('pageshow',toTop);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const WORLDS=[
+ {k:'Play',img:'play',pos:'50% 35%',cr:'Mikhail Nilov',h:'Games you <em>stand inside.</em>',p:'Gaming is still where most people first put on a headset. Boxing, rhythm and adventure games turn a living room into an arena, and your body becomes the controller.',n:'$2B+',l:'spent by players on the Meta Quest Store',s:'Meta, Connect 2023'},
+ {k:'Heal',img:'heal',pos:'50% 30%',cr:'Michael Berdyugin',h:'Rehearse the operation <em>first.</em>',p:'Trainee surgeons practise full procedures in VR, repeating each step as often as they need, with no patient at risk.',n:'230%',l:'higher overall score for VR-trained residents than traditionally trained ones',s:'UCLA trial with Osso VR, 20 participants, Journal of Surgical Education, 2019'},
+ {k:'Build',img:'build',pos:'55% 40%',cr:'Tima Miroshnichenko',h:'Walk through a building <em>before it exists.</em>',p:'Architects put clients inside a full-size model of the design, so problems with light, scale and layout show up while they are still cheap to fix.',n:'2 in 3',l:'US architecture firms with more than 50 staff use VR',s:'AIA Firm Survey, 2018'},
+ {k:'Shop',img:'shop',pos:'50% 40%',cr:'Derick Makwasi',h:'Try it <em>before it ships.</em>',p:'Virtual stores and 3D products let shoppers see an item at true size, turn it around and try it on. That is the gap online shopping has always had.',n:'94%',l:'average conversion lift for Shopify stores that add 3D product views',s:'Shopify merchant data'},
+ {k:'Learn',img:'learn',pos:'60% 35%',cr:'Max Fischer',h:'A field trip <em>without the bus.</em>',p:'Students can stand on Mars, inside a human cell or in ancient Rome. Learning by doing sticks far better than reading about it.',n:'4&times;',l:'faster learning in VR than in a classroom',s:'PwC VR Soft Skills Training Study, 2020'},
+ {k:'Train',img:'train',pos:'50% 45%',cr:'Freek Wolsink',h:'Practise the risky part <em>safely.</em>',p:'Simulators let people rehearse rare, dangerous or expensive moments, from a near-miss in a warehouse to a Black Friday rush, until it feels routine.',n:'17,000',l:'VR headsets Walmart sent to US stores to train over 1 million employees',s:'Walmart, 2018'},
+ {k:'Meet',img:'meet',pos:'50% 40%',cr:'@srijonism',h:'Together, <em>from anywhere.</em>',p:'Social VR lets people meet as avatars for concerts, classes and hangouts, with spatial audio that makes every voice come from where that person stands.',n:'158,192',l:'people inside VRChat at the same moment, a record set at a concert in February 2026',s:'Road to VR, 2026'}
+];
+const HIST=[['1838','Stereoscope','Charles Wheatstone shows that two flat images merge into 3D depth.','Idea and research'],['1957','Sensorama','Morton Heilig builds a multi-sensory arcade cabinet.',''],['1968','Sword of Damocles','Ivan Sutherland builds the first head-mounted display.',''],['1987','"Virtual reality"','Jaron Lanier popularises the term.',''],['2012','Oculus Rift','A Kickstarter revives consumer VR. Facebook buys Oculus in 2014.','Consumer era'],['2019','Standalone VR','Oculus Quest removes the PC and the cables.',''],['2024','Spatial computing','Apple Vision Pro launches mixed reality at $3,499.','']];
+const SOURCES=['IDC (2026, March 23). XR market grew 44.4% in 2025 as smart glasses redefine the category. idc.com','The Register (2026, January 2). Apple and Meta ship significantly fewer VR headsets in 2025. theregister.com','Meta (2023). Connect 2023: over $2 billion spent on the Meta Quest Store. roadtovr.com','Blumstein, G. et al. (2020). Randomized trial of a virtual reality tool to teach surgical technique for tibial shaft fracture. Journal of Surgical Education. Coverage: techcrunch.com, 2019','American Institute of Architects (2018). The Business of Architecture: AIA Firm Survey Report. architectmagazine.com','Shopify. 3D ecommerce: average 94% conversion lift for merchants adding 3D content. shopify.com','PwC (2020). The effectiveness of virtual reality soft skills training in the enterprise. pwc.com','Walmart (2018, September 20). How VR is transforming the way we train associates. corporate.walmart.com','Road to VR (2026). VRChat breaks concurrent user record. roadtovr.com','Sutherland, I. E. (1968). A head-mounted three dimensional display. AFIPS Fall Joint Computer Conference.'];
+
+/* ---------- build worlds ---------- */
+$('#layers').innerHTML=WORLDS.map((w,i)=>`<div class="layer" data-i="${i}" style="z-index:${i+1}"><img src="img/${w.img}.jpg" alt="" style="object-position:${w.pos}" ${i?'loading="lazy"':''}></div>`).join('');
+$('#texts').innerHTML=WORLDS.map((w,i)=>`<div class="w-text${i?'':' on'}" data-i="${i}"><div class="eyebrow"><span class="ix">0${i+1}</span> / 0${WORLDS.length} &middot; ${w.k}</div><h3>${w.h}</h3><p class="body">${w.p}</p><div class="stat"><b>${w.n}</b><span>${w.l}</span></div><span class="src">Source: ${w.s}</span></div>`).join('');
+$('#rail').innerHTML=WORLDS.map((w,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}"><span>${w.k}</span><i></i></button>`).join('');
+$('#wCredit').textContent='Photo: '+WORLDS[0].cr+' / Pexels';
+$('#tl').innerHTML=HIST.map(h=>`<article><div class="yr">${h[0]}</div><div class="era">${h[3]}</div><h3>${h[1]}</h3><p>${h[2]}</p></article>`).join('');
+$('#sources').innerHTML=SOURCES.map(s=>`<li>${s}</li>`).join('');
+const CRED=[['Hero, VR boxing','Shvets Production'],['What VR is','Eren Li'],...WORLDS.map(w=>[w.k,w.cr]),['360°, concert hall','Sergej Majboroda'],['360°, the Bund, Shanghai','Greg Zaal'],['360°, museum gallery','Oliksiy Yakovlyev']];
+$('#credits').innerHTML=CRED.map(c=>`<li>${c[0]}: ${c[1]}</li>`).join('');
+
+/* ---------- motion helpers ---------- */
+function splitWords(el,chars){ let i=0;
+  const walk=node=>{ [...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){ const frag=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)){ frag.appendChild(document.createTextNode(' ')); return; }
+        const wd=document.createElement('span'); wd.className='wd';
+        if(chars){ [...w].forEach(c=>{ const s=document.createElement('span'); s.className=chars; s.textContent=c; s.style.setProperty('--i',i++); wd.appendChild(s); }); }
+        else { const s=document.createElement('span'); s.textContent=w; s.style.setProperty('--i',i++); wd.appendChild(s); }
+        frag.appendChild(wd); });
+      n.replaceWith(frag); }
+    else if(n.nodeType===1 && n.tagName!=='BR') walk(n); }); };
+  walk(el); return el; }
+function countUp(el,dur=1500){ if(reduce||!el) return; const fin=el.dataset.fin||(el.dataset.fin=el.innerHTML); const m=fin.match(/\d[\d,]*(\.\d+)?/); if(!m) return;
+  const raw=m[0], dec=(raw.split('.')[1]||'').length, comma=raw.includes(','), to=parseFloat(raw.replace(/,/g,'')), pre=fin.slice(0,m.index), post=fin.slice(m.index+raw.length);
+  const from=el.dataset.from!=null?+el.dataset.from:0, t0=performance.now(); cancelAnimationFrame(el._r);
+  const fmt=v=>pre+(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(dec))+post;
+  const st=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,4); el.innerHTML=k<1?fmt(from+(to-from)*e):fin; if(k<1) el._r=requestAnimationFrame(st); };
+  el._r=requestAnimationFrame(st); }
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); e.target._on&&e.target._on(); io.unobserve(e.target); } }),{rootMargin:'0px 0px -10% 0px',threshold:0});
+function mark(el,cls,d){ if(!el) return; cls.split(' ').filter(Boolean).forEach(c=>el.classList.add(c)); if(d!=null) el.style.setProperty('--d',d); if(reduce){ el.classList.add('in'); } else io.observe(el); }
+
+/* split and stage the type */
+splitWords($('.hero h1'),'ch'); splitWords($('#heroThrough h2'),'tc');
+const thrCh=$$('#heroThrough .tc');
+$$('.w-text h3').forEach(h=>splitWords(h));
+const lead=splitWords($('.intro .lead')), leadW=[...lead.querySelectorAll('.wd')]; let lit=-1;
+$$('section h2').forEach(h=>mark(splitWords(h),'sw'));
+$$('section .eyebrow').forEach(e=>{ if(!e.closest('.w-text')) mark(e,'rv'); });
+$$('.trio>div').forEach((d,k)=>mark(d,'rv ln',k+1));
+$$('.spectrum>div').forEach((d,k)=>mark(d,'rv',k+1));
+$$('.systems>div').forEach((d,k)=>{ const kk=d.querySelector('.k'); kk.textContent=String(k+1).padStart(2,'0')+'   '+kk.textContent; mark(d,'rv ln',k%2); });
+$$('.worlds .head p, .sticky-note p, #spaceverse .tl-head p, .market .src, .ending .acts, .tl-ctrl').forEach(p=>mark(p,'rv',2));
+const fig=$('.intro figure'), figImg=fig.querySelector('img'); mark(fig,'');
+$$('.tl article').forEach((a,k)=>{ const y=a.querySelector('.yr'); y.dataset.from=+y.textContent-90; a._on=()=>countUp(y,1700); mark(a,'rv lnv',k%4); });
+mark($('.nums'),'ln'); $$('.nums>div').forEach((d,k)=>{ d._on=()=>countUp(d.querySelector('b'),1900); mark(d,'rv',k); });
+mark($('.sv-card'),'rv'); $$('.sv-meta>div').forEach((d,k)=>mark(d,'rv ln',k));
+
+/* curtain, then the hero comes alive */
+let readyAt=0; const curtain=$('#curtain');
+function goReady(){ document.body.classList.add('ready'); readyAt=performance.now(); }
+if(reduce){ curtain.remove(); goReady(); }
+else { const t0=performance.now(), bar=$('#cBar'), num=$('#cNum'); const hImg=$('#heroImg'); let loaded=hImg.complete; hImg.addEventListener('load',()=>loaded=true);
+  const tick=t=>{ const el=t-t0; let k=Math.min(1,el/1300); if(!loaded&&el<2600) k=Math.min(k,.86); bar.style.transform=`scaleX(${k})`; num.textContent=String(Math.round(k*100)).padStart(3,'0');
+    if(k<1) requestAnimationFrame(tick); else setTimeout(()=>{ toTop(); curtain.classList.add('done'); goReady(); setTimeout(()=>curtain.remove(),1300); },160); };
+  requestAnimationFrame(tick); }
+
+/* pointer: real cursor on desktop, a slow drift on touch screens */
+const fine=matchMedia('(pointer:fine)').matches;
+let tx=0,ty=0,mx=0,my=0,cx=-1,cy=-1;
+addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; tx=e.clientX/innerWidth*2-1; ty=e.clientY/innerHeight*2-1; cx=e.clientX; cy=e.clientY; },{passive:true});
+document.addEventListener('mouseout',e=>{ if(!e.relatedTarget){ tx=ty=0; cx=cy=-1; } });
+
+/* ---------- scroll engine ---------- */
+const par=$('#par'), hudIn=$('#hudIn'), hb1=$('#hb1'), hb2=$('#hb2'), hdot=$('#hdot'), hr1=$('#hr1'), hr2=$('#hr2');
+const nav=$('#nav'), hero=$('.hero'), cam=$('#cam'), heroImg=$('#heroImg'), heroCopy=$('#heroCopy'), black=$('#heroBlack'), thr=$('#heroThrough');
+const track=$('#track'), layers=$$('.layer'), texts=$$('.w-text'), railBtns=$$('#rail button'), prog=$('#wProg'), wCredit=$('#wCredit');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let active=0; const pvEl=$('#pv');
+const stage=$('#stage'), wLens=$('#wLens'), wLensImg=$('#wLensImg'), wRing=$('#wRing'), vf=$('#vf'); let lensI=-1, lr=0, lx=0, ly=0, fn=0;
+
+function lensOrigin(){ // where the headset lens lands on screen, so the camera pushes into it; also pins the tracking boxes to the subject
+  const W=par.offsetWidth,H=par.offsetHeight, iw=heroImg.naturalWidth||2400, ih=heroImg.naturalHeight||1600;
+  const hx=parseFloat(getComputedStyle(hero).getPropertyValue('--hx'))||.6; const s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s, ox=(W-dw)*hx, oy=(H-dh)*.40;
+  cam.style.transformOrigin=`${par.offsetLeft+ox+dw*.392}px ${par.offsetTop+oy+dh*.30}px`;
+  const place=(el,x0,y0,x1,y1)=>Object.assign(el.style,{left:ox+dw*x0+'px',top:oy+dh*y0+'px',width:dw*(x1-x0)+'px',height:dh*(y1-y0)+'px'});
+  place(hb1,.285,.185,.495,.395); place(hb2,.655,.285,.955,.625);
+  Object.assign(hdot.style,{left:ox+dw*.392+'px',top:oy+dh*.30+'px'});
+}
+heroImg.complete?lensOrigin():heroImg.addEventListener('load',lensOrigin);
+
+function frame(t=performance.now()){
+  const y=scrollY, vh=innerHeight; fn++;
+  const tr=track.getBoundingClientRect(), pr=pvEl.getBoundingClientRect(); nav.classList.toggle('solid', y>hero.offsetHeight-vh*1.05 && !(tr.top<=1 && tr.bottom>=vh) && !(pr.top<=80 && pr.bottom>=vh*.6));
+  // hero
+  const hp=clamp(y/(hero.offsetHeight-vh));
+  if(!reduce){ cam.style.transform=`scale(${1+ease(clamp(hp/.85))*9})`;
+    if(hp<1){ const pk=1-clamp(hp/.14), sc=1+.14*(readyAt?Math.pow(1-clamp((t-readyAt)/2600),3):1);
+      par.style.transform=`translate3d(${-mx*16*pk}px,${-my*11*pk}px,0) scale(${sc})`;
+      hudIn.style.transform=`translate3d(${-mx*7*pk}px,${-my*5*pk}px,0)`; hudIn.style.opacity=1-clamp(hp/.14);
+      hb1.style.translate=`${Math.sin(t*.0013)*1.6}px ${Math.cos(t*.0017)*1.2}px`; hb2.style.translate=`${Math.sin(t*.0011+1)*2.2}px ${Math.cos(t*.0015+2)*1.8}px`;
+      if(fn%4===0){ hr1.textContent=`Yaw ${(mx*28+Math.sin(t*.0009)*1.4).toFixed(1)}° · Pitch ${(-my*14+Math.cos(t*.0011)*.9).toFixed(1)}°`;
+        hr2.textContent=`X ${(.38+mx*.12).toFixed(2)} · Y ${(1.31-my*.08).toFixed(2)} · Z ${(-.27+Math.sin(t*.001)*.03).toFixed(2)} m`; }
+      hero.style.setProperty('--gx',(50+mx*50)+'%'); hero.style.setProperty('--gy',(50+my*50)+'%');
+      thrCh.forEach((c,k)=>{ const v=clamp((hp-.54-k*.005)/.1); c.style.transform=`translateY(${(1-ease(v))*108}%)`; }); } }
+  heroCopy.style.opacity=1-clamp(hp/.22); heroCopy.style.transform=`translate(${-mx*8}px,${-hp*120}px)`;
+  // intro: the lead lights up word by word, the photo drifts
+  const lrc=lead.getBoundingClientRect();
+  if(lrc.bottom>-200&&lrc.top<vh+200){ const n2=reduce?leadW.length:Math.round(clamp((vh*.86-lrc.top)/(lrc.height+vh*.3))*leadW.length*1.08);
+    if(n2!==lit){ lit=n2; leadW.forEach((w,k)=>w.classList.toggle('lit',k<lit)); }
+    const fr=fig.getBoundingClientRect(); if(!reduce) figImg.style.transform=`translateY(${(fr.top+fr.height/2-vh/2)/vh*-7}%) scale(1.16)`; }
+  black.style.opacity=clamp((hp-.42)/.3);
+  thr.style.opacity=clamp((hp-.55)/.15)*(1-clamp((hp-.92)/.08));
+  // worlds
+  const r=track.getBoundingClientRect(), span=track.offsetHeight-vh, wp=clamp(-r.top/span), n=WORLDS.length;
+  const f=wp*n, i=Math.min(n-1,Math.floor(f)), tt=f-i;
+  layers.forEach((L,k)=>{
+    const img=L.firstElementChild;
+    if(k<=i){ L.style.clipPath='inset(0 0 0 0)'; }
+    else if(k===i+1){ const o=clamp((tt-.72)/.28), c=50*(1-ease(o)); L.style.clipPath=`inset(0 ${c}% 0 ${c}%)`; }
+    else L.style.clipPath='inset(0 50% 0 50%)';
+    if(!reduce){ const lt=k===i?tt:(k<i?1:0); img.style.transform=`translate3d(${-mx*20}px,${-my*14}px,0) scale(${1.06+lt*.14})`; }
+  });
+  const show=tt>.86&&i<n-1?i+1:i;
+  if(show!==active){ active=show; texts.forEach((x,k)=>x.classList.toggle('on',k===show)); railBtns.forEach((x,k)=>x.classList.toggle('on',k===show)); wCredit.textContent='Photo: '+WORLDS[show].cr+' / Pexels';
+    countUp(texts[show].querySelector('.stat b')); vf.classList.remove('pulse'); void vf.offsetWidth; vf.classList.add('pulse'); }
+  // cursor lens: a clear, brighter window through the dimmed photo
+  if(fine&&!reduce&&innerWidth>820){ const sr=stage.getBoundingClientRect(), pinned=sr.top<=1&&sr.bottom>=vh-1, inside=pinned&&cx>=0&&cy>sr.top&&cy<sr.bottom;
+    if(lensI!==i){ lensI=i; wLensImg.src=`img/${WORLDS[i].img}.jpg`; wLensImg.style.objectPosition=WORLDS[i].pos; }
+    wLensImg.style.transform=layers[i].firstElementChild.style.transform;
+    const R=inside&&tt<.7?Math.min(150,innerWidth*.1):0; lr+=(R-lr)*.14; if(lr<.5&&R===0) lr=0;
+    if(cx>=0){ const ax=cx-sr.left, ay=cy-sr.top; if(lr<1){ lx=ax; ly=ay; } lx+=(ax-lx)*.22; ly+=(ay-ly)*.22; }
+    wLens.style.clipPath=`circle(${lr}px at ${lx}px ${ly}px)`;
+    Object.assign(wRing.style,{width:lr*2+'px',height:lr*2+'px',transform:`translate(${lx-lr}px,${ly-lr}px)`,opacity:lr>6?1:0}); }
+  prog.style.width=(wp*100)+'%';
+}
+function loop(t){ if(!fine){ tx=Math.sin(t*.00035)*.6; ty=Math.cos(t*.00027)*.4; } mx+=(tx-mx)*.07; my+=(ty-my)*.07; frame(t); requestAnimationFrame(loop); }
+addEventListener('resize',()=>{lensOrigin();frame();});
+frame(); requestAnimationFrame(loop);
+track._on=()=>countUp(texts[active].querySelector('.stat b')); io.observe(track);
+railBtns.forEach(b=>b.onclick=()=>{ const k=+b.dataset.i, span=track.offsetHeight-innerHeight; scrollTo({top:track.getBoundingClientRect().top+scrollY+span*(k+.35)/WORLDS.length,behavior:reduce?'auto':'smooth'}); });
+
+/* timeline controls */
+const tl=$('#tl'); const step=()=>tl.querySelector('article').offsetWidth;
+$('#tlPrev').onclick=()=>tl.scrollBy({left:-step(),behavior:'smooth'});
+$('#tlNext').onclick=()=>tl.scrollBy({left:step(),behavior:'smooth'});
+let drag=null;
+tl.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; drag={x:e.clientX,s:tl.scrollLeft}; tl.style.scrollSnapType='none'; tl.style.cursor='grabbing'; });
+addEventListener('pointermove',e=>{ if(drag) tl.scrollLeft=drag.s-(e.clientX-drag.x); });
+addEventListener('pointerup',()=>{ if(!drag) return; drag=null; tl.style.cursor=''; const w=step(), to=Math.round(tl.scrollLeft/w)*w; tl.scrollTo({left:to,behavior:'smooth'}); setTimeout(()=>tl.style.scrollSnapType='',450); });
+tl.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();$('#tlNext').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('#tlPrev').click();} });
+
+/* ---------- SpaceVerse ---------- */
+const svbox=$('#svbox');
+function openSV(){ if(!svbox.querySelector('iframe')){ const f=document.createElement('iframe'); f.src='../index.html'; f.title='SpaceVerse'; f.allow='fullscreen; autoplay'; f.setAttribute('allowfullscreen',''); svbox.prepend(f); } svbox.hidden=false; document.body.style.overflow='hidden'; }
+function closeSV(){ svbox.hidden=true; document.body.style.overflow=''; }
+$$('[data-sv]').forEach(b=>b.addEventListener('click',openSV)); $('#svClose').onclick=closeSV;
+const svc=$('.sv-card');
+if(fine&&!reduce){ svc.insertAdjacentHTML('beforeend','<span class="glare"></span>');
+  svc.addEventListener('pointermove',e=>{ const r=svc.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    svc.style.transition='transform .25s ease-out'; svc.style.transform=`perspective(1400px) rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*7}deg)`; svc.style.setProperty('--sx',x*100+'%'); svc.style.setProperty('--sy',y*100+'%'); });
+  svc.addEventListener('pointerleave',()=>{ svc.style.transition='transform .8s cubic-bezier(.16,1,.3,1)'; svc.style.transform=''; }); }
+
+/* ---------- STEP INSIDE: a real 360° viewer in raw WebGL (drag, scroll, gyro, split-eye VR, WebXR) ---------- */
+(()=>{
+const PANOS=[
+ {k:'Meet',name:'A concert hall',img:'pano-music',cr:'Sergej Majboroda',pins:[{u:.49,v:.44,t:'The stage',d:'Spatial audio makes the music come from here, wherever you turn your head.'},{u:.31,v:.60,t:'Your seat',d:'Social VR fills rooms like this with people joining from anywhere.'}]},
+ {k:'Travel',name:'The Bund, Shanghai, at night',img:'pano-shanghai',cr:'Greg Zaal',pins:[{u:.586,v:.40,t:'Oriental Pearl Tower',d:'Travel and property brands use 360° capture so you can stand somewhere before you book it.'},{u:.06,v:.34,t:'The Bund',d:'One real photograph, stitched into a full sphere around you.'}]},
+ {k:'Learn',name:'A museum gallery',img:'pano-museum',cr:'Oliksiy Yakovlyev',pins:[{u:.70,v:.57,t:'Gramophone',d:'Museums capture galleries so a class can walk them without leaving school.'},{u:.45,v:.62,t:'Spinning wheel',d:'Look closer by turning your head, just as you would in the room.'}]}
+];
+const pv=$('#pv'), cv=$('#pvc'), pinsEl=$('#pvPins'), strip=$('#pvStrip'), degEl=$('#pvDeg'), hint=$('#pvHint'), toast=$('#pvToast');
+const gl=cv.getContext('webgl',{xrCompatible:true,antialias:false,alpha:false,preserveDrawingBuffer:false});
+if(!gl){ $('#pvName').textContent='This browser cannot show 360° photos'; return; }
+
+/* shader: each pixel becomes a ray, the ray picks a point on the photo sphere */
+const VS='attribute vec2 a;varying vec2 vP;void main(){vP=a;gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;varying vec2 vP;uniform sampler2D uA,uB;uniform float uMix,uLens,uAsp,uFlash;uniform vec4 uTan;uniform mat3 uR;
+vec3 pick(sampler2D t,vec2 uv){return texture2D(t,uv).rgb;}
+void main(){vec2 q=vP;float m=1.;
+ if(uLens>.5){vec2 c=vec2(q.x*uAsp,q.y);float r2=dot(c,c);q*=1.+.24*r2;float d=length(vec2(q.x*uAsp,q.y));m=smoothstep(1.06,.96,d);}
+ vec3 dir=normalize(uR*vec3(mix(uTan.x,uTan.y,q.x*.5+.5),mix(uTan.z,uTan.w,q.y*.5+.5),-1.));
+ vec2 uv=vec2(atan(dir.x,-dir.z)/6.2831853+.5,acos(clamp(dir.y,-1.,1.))/3.14159265);
+ vec3 col=mix(pick(uA,uv),pick(uB,uv),uMix);
+ if(uLens<.5){float v=length(vP*vec2(1.,.8));col*=1.-.32*smoothstep(.55,1.45,v);}
+ gl_FragColor=vec4((col+uFlash)*m,1.);}`;
+const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s;};
+const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const aLoc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
+const U={};['uA','uB','uMix','uLens','uAsp','uFlash','uTan','uR'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+gl.uniform1i(U.uA,0);gl.uniform1i(U.uB,1);
+const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+function mkTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([8,8,8]));
+ [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p[0],p[1]));return t;}
+let texA=mkTex(), texB=mkTex();
+const cache={};
+let corsMode=false;
+function loadPano(i){ if(cache[i]) return cache[i]; return cache[i]=new Promise((res,rej)=>{ const im=new Image(); im.decoding='async'; if(corsMode) im.crossOrigin='anonymous'; im.onload=()=>{ let src=im; if(im.naturalWidth>maxTex){ const c=document.createElement('canvas'); c.width=maxTex; c.height=maxTex/2; c.getContext('2d').drawImage(im,0,0,c.width,c.height); src=c; } res(src); }; im.onerror=rej; im.src=`img/${PANOS[i].img}.jpg`; }); }
+function upload(t,src){ gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false); try{ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src); return true; }catch(e){ if(!corsMode){ corsMode=true; for(const k in cache) delete cache[k]; } return false; } }
+
+/* rotation maths, quaternions as [x,y,z,w] */
+const qmul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+const qaxis=(x,y,z,ang)=>{const s=Math.sin(ang/2);return [x*s,y*s,z*s,Math.cos(ang/2)];};
+function qmat([x,y,z,w]){ return new Float32Array([1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w), 2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w), 2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y)]); }
+function qeulerYXZ(x,y,z){ const c1=Math.cos(x/2),c2=Math.cos(y/2),c3=Math.cos(z/2),s1=Math.sin(x/2),s2=Math.sin(y/2),s3=Math.sin(z/2);
+  return [s1*c2*c3+c1*s2*s3, c1*s2*c3-s1*c2*s3, c1*c2*s3-s1*s2*c3, c1*c2*c3+s1*s2*s3]; }
+
+/* state */
+let cur=0, mixV=0, mixing=null, flash=0, yaw=0, pitch=0, vy=0, vp=0, lastInput=0, fovPulse=0, visible=false, vr=false, xrSession=null, gyro=null, gyroOff=0, gotGyro=false;
+const tabs=$('#pvTabs'); tabs.innerHTML=PANOS.map((p,i)=>`<button type="button" role="tab" data-i="${i}" class="${i?'':'on'}" aria-selected="${!i}">${p.k}</button>`).join('');
+function setText(i){ $('#pvKicker').textContent=`0${i+1} / 0${PANOS.length} · ${PANOS[i].k}`; $('#pvName').textContent=PANOS[i].name; $('#pvCredit').textContent=`360° photo: ${PANOS[i].cr} / Poly Haven`;
+  pinsEl.innerHTML=PANOS[i].pins.map((p,k)=>`<button class="pin" type="button" data-k="${k}"><i></i><span>${p.t}<em>${p.d}</em></span></button>`).join('');
+  pinsEl.querySelectorAll('.pin').forEach(b=>b.onclick=e=>{ e.stopPropagation(); b.classList.toggle('open'); });
+  [...tabs.children].forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-selected',k===i); }); }
+setText(0);
+let started=false;
+function start(){ if(started) return; started=true; loadPano(0).then(src=>{ if(upload(texA,src)){ mixV=0; flash=.35; } else loadPano(0).then(s2=>upload(texA,s2)); }); loadPano(1); }
+async function go(i){ if(i===cur||mixing) return; const src=await loadPano(i).catch(()=>null); if(!src) return; upload(texB,src); mixing={t0:performance.now(),to:i}; fovPulse=1; cur=i; setText(i); if(i+1<PANOS.length) loadPano(i+1); }
+tabs.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go(+b.dataset.i); });
+
+/* compass strip: 4px per degree, three turns so it can wrap */
+const PX=4; let sh2=''; for(let d=-360; d<=720; d+=15){ const x=(d+360)*PX, n=((d%360)+360)%360; sh2+=`<i class="${n%45?'':'M'}" style="left:${x}px"></i>`; if(n%45===0) sh2+=`<span class="${n?'':'c'}" style="left:${x}px">${{0:'N',90:'E',180:'S',270:'W'}[n]||n}</span>`; }
+strip.innerHTML=sh2;
+
+/* input: drag with inertia, arrows, scroll turns you a little as you pass */
+let drag=null;
+pv.addEventListener('pointerdown',e=>{ if(e.target.closest('button')||vr) return; drag={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()}; pv.classList.add('drag'); hint.classList.add('gone'); lastInput=performance.now(); });
+addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return; const k=fovNow()/(cv.clientHeight||800)*Math.PI/180*1.0, dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY;
+  const now=performance.now(), dt=Math.max(8,now-drag.t); drag.t=now; if(gyro){ gyroOff+=dx*k; } else { yaw+=dx*k; pitch=clamp(pitch+dy*k,-1.35,1.35); } vy=dx*k/dt*16; vp=gyro?0:dy*k/dt*16; lastInput=now; },{passive:true});
+const endDrag=()=>{ if(!drag) return; drag=null; pv.classList.remove('drag'); };
+addEventListener('pointerup',endDrag); addEventListener('pointercancel',endDrag);
+pv.addEventListener('keydown',e=>{ const s=.12; if(e.key==='ArrowLeft'){yaw+=s;} else if(e.key==='ArrowRight'){yaw-=s;} else if(e.key==='ArrowUp'){pitch=clamp(pitch+s,-1.35,1.35);} else if(e.key==='ArrowDown'){pitch=clamp(pitch-s,-1.35,1.35);} else return; e.preventDefault(); lastInput=performance.now(); hint.classList.add('gone'); });
+pv.addEventListener('click',e=>{ if(!e.target.closest('.pin')) pinsEl.querySelectorAll('.pin.open').forEach(p=>p.classList.remove('open')); });
+
+/* phone gyroscope */
+function onOrient(e){ if(e.alpha==null) return; gotGyro=true; gyro={a:e.alpha*Math.PI/180,b:e.beta*Math.PI/180,g:e.gamma*Math.PI/180}; }
+function screenAngle(){ return ((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180; }
+async function enableGyro(){ try{ if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=='granted'){ say('Motion access was not allowed. You can still drag to look around.'); return false; } } }catch(err){ say('Motion sensors are not available here. Drag to look around instead.'); return false; }
+  addEventListener('deviceorientation',onOrient); gyroOff=yaw; setTimeout(()=>{ if(!gotGyro){ removeEventListener('deviceorientation',onOrient); gyro=null; say('This view blocks motion sensors. Open the link in your phone browser, or drag to look around.'); } },1500); return true; }
+let toastT; function say(m){ toast.textContent=m; toast.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>toast.hidden=true,4200); }
+const touchy=matchMedia('(pointer:coarse)').matches&&'DeviceOrientationEvent' in window;
+const gBtn=$('#pvGyro'); if(touchy){ gBtn.hidden=false; gBtn.onclick=async()=>{ if(gyro||gotGyro){ removeEventListener('deviceorientation',onOrient); gyro=null; gotGyro=false; gBtn.textContent='Look with phone'; return; } if(await enableGyro()) gBtn.textContent='Stop phone look'; }; }
+
+/* split-eye VR mode for cardboard viewers */
+const exitBtn=$('#pvExit');
+$('#pvVR').onclick=async()=>{ vr=true; pv.classList.add('vr'); exitBtn.hidden=false; document.body.style.overflow='hidden'; hint.classList.add('gone');
+  try{ await (pv.requestFullscreen?pv.requestFullscreen():Promise.reject()); }catch(e){}
+  try{ await screen.orientation.lock('landscape'); }catch(e){}
+  if(touchy&&!gotGyro) enableGyro(); resize(); };
+function exitVR(){ vr=false; pv.classList.remove('vr'); exitBtn.hidden=true; document.body.style.overflow=''; try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} try{ screen.orientation.unlock(); }catch(e){} resize(); }
+exitBtn.onclick=exitVR; document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&vr) exitVR(); });
+addEventListener('keydown',e=>{ if(vr&&e.key==='Escape') exitVR(); });
+
+/* real headsets: WebXR */
+const xrBtn=$('#pvXR');
+if(navigator.xr&&navigator.xr.isSessionSupported){ navigator.xr.isSessionSupported('immersive-vr').then(ok=>{ if(ok) xrBtn.hidden=false; }).catch(()=>{}); }
+xrBtn.onclick=async()=>{ if(xrSession){ xrSession.end(); return; } try{ start(); await gl.makeXRCompatible(); const s=await navigator.xr.requestSession('immersive-vr'); xrSession=s; xrBtn.textContent='Exit VR';
+  s.updateRenderState({baseLayer:new XRWebGLLayer(s,gl)}); const ref=await s.requestReferenceSpace('local'); const base=qaxis(0,1,0,yaw);
+  s.addEventListener('end',()=>{ xrSession=null; xrBtn.textContent='Enter VR'; requestAnimationFrame(tick); });
+  const onXR=(t,frame)=>{ if(!xrSession) return; s.requestAnimationFrame(onXR); stepMix(t); const pose=frame.getViewerPose(ref); if(!pose) return; const L=s.renderState.baseLayer; gl.bindFramebuffer(gl.FRAMEBUFFER,L.framebuffer);
+    for(const v of pose.views){ const vpt=L.getViewport(v), P=v.projectionMatrix, o=v.transform.orientation; gl.viewport(vpt.x,vpt.y,vpt.width,vpt.height);
+      draw(qmat(qmul(base,[o.x,o.y,o.z,o.w])),[(P[8]-1)/P[0],(1+P[8])/P[0],(P[9]-1)/P[5],(1+P[9])/P[5]],0,1); } };
+  s.requestAnimationFrame(onXR); }catch(err){ say('Could not start VR on this device.'); } };
+
+/* render */
+function fovNow(){ const portrait=cv.clientHeight>cv.clientWidth; return (portrait?88:72)+fovIntro*30+fovPulse*14; }
+let fovIntro=1;
+function draw(R,tan,lens,asp){ gl.uniformMatrix3fv(U.uR,false,R); gl.uniform4fv(U.uTan,tan); gl.uniform1f(U.uLens,lens); gl.uniform1f(U.uAsp,asp||1); gl.uniform1f(U.uMix,mixV); gl.uniform1f(U.uFlash,flash);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,texA); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,texB); gl.drawArrays(gl.TRIANGLES,0,3); }
+function stepMix(t){ if(mixing){ const k=clamp((t-mixing.t0)/900); mixV=ease(k); if(k>=1){ const tmp=texA; texA=texB; texB=tmp; mixV=0; mixing=null; } } flash*=.92; fovPulse*=.93; }
+function resize(){ const dpr=Math.min(devicePixelRatio||1,vr?2:1.5), w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr); if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; } }
+addEventListener('resize',resize);
+function camQuat(){ if(gyro){ const q=qmul(qmul(qeulerYXZ(gyro.b,gyro.a,-gyro.g),[-Math.SQRT1_2,0,0,Math.SQRT1_2]),qaxis(0,0,1,-screenAngle())); return qmul(qaxis(0,1,0,gyroOff+scrollYaw),q); }
+  return qmul(qaxis(0,1,0,yaw+scrollYaw),qaxis(1,0,0,pitch)); }
+let scrollYaw=0, lastT=0;
+function tick(t){ if(xrSession) return; requestAnimationFrame(tick); if(!(visible||vr)) return; const dt=Math.min(.05,(t-(lastT||t))/1000); lastT=t;
+  resize(); stepMix(t);
+  const r=pv.getBoundingClientRect(), vh=innerHeight, p=clamp((vh-r.top)/(vh+r.height));
+  if(!vr&&!reduce){ scrollYaw=(.5-p)*1.3; fovIntro=1-ease(clamp((p-.08)/.34)); } else { scrollYaw=0; fovIntro=0; }
+  if(!drag){ yaw+=vy; pitch=clamp(pitch+vp,-1.35,1.35); vy*=.93; vp*=.93; if(!gyro&&!reduce&&t-lastInput>3500){ yaw+=dt*.045; pitch*=.995; } }
+  const q=camQuat(), R=qmat(q), W=cv.width, H=cv.height;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  if(vr){ const ew=W/2, asp=ew/H, ty=Math.tan(45*Math.PI/180), tx=ty*asp;
+    for(let e=0;e<2;e++){ gl.viewport(e*ew,0,ew,H); draw(R,[-tx,tx,-ty,ty],1,asp); } return; }
+  const fov=fovNow()*Math.PI/180, ty=Math.tan(fov/2), tx=ty*W/H; gl.viewport(0,0,W,H); draw(R,[-tx,tx,-ty,ty],0,1);
+  // heading for the compass
+  const f=[-R[6],-R[7],-R[8]], head=((Math.atan2(f[0],-f[2])*180/Math.PI)%360+360)%360;
+  strip.style.transform=`translateX(${-(head+360)*PX+strip.parentNode.clientWidth/2}px)`; degEl.textContent=String(Math.round(head)%360).padStart(3,'0')+'°';
+  // pins follow their spot in the photo
+  const cw=cv.clientWidth, ch=cv.clientHeight;
+  PANOS[cur].pins.forEach((pn,k)=>{ const el=pinsEl.children[k]; if(!el) return; const th=(pn.u-.5)*2*Math.PI, ph=pn.v*Math.PI, d=[Math.sin(th)*Math.sin(ph),Math.cos(ph),-Math.cos(th)*Math.sin(ph)];
+    const cx=R[0]*d[0]+R[1]*d[1]+R[2]*d[2], cy=R[3]*d[0]+R[4]*d[1]+R[5]*d[2], cz=R[6]*d[0]+R[7]*d[1]+R[8]*d[2];
+    if(cz>-.05||mixing){ el.style.opacity=0; el.style.pointerEvents='none'; return; }
+    const sx=(cx/-cz)/tx, sy=(cy/-cz)/ty, X=(sx*.5+.5)*cw, Y=(.5-sy*.5)*ch;
+    const out=Math.abs(sx)>1.1||Math.abs(sy)>1.1; el.style.opacity=out?0:1; el.style.pointerEvents=out?'none':'auto'; el.style.transform=`translate(${X-6}px,${Y-6}px)`; });
+}
+new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; if(visible) start(); }),{rootMargin:'400px 0px'}).observe(pv);
+requestAnimationFrame(tick);
+})();
+
+/* ---------- presenter ---------- */
+const sg=(cls,items)=>`<div class="sg ${cls}">${items.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
+const S=[
+ {cls:'title-slide',html:`<div class="bg"><img src="img/hero.jpg" alt=""></div><div class="s-eye">ECOM ESE &middot; December 2026</div><h2>Virtual<br><em>Reality</em></h2><p style="margin-top:20px;font-size:clamp(18px,1.8vw,28px);max-width:32ch">Immersive technology and its growing role in e-commerce. Presented by Parth Agrawal.</p>`},
+ {cls:'photo',img:'what',html:`<div class="s-eye">What is virtual reality?</div><h2>A 3D world you can see, hear and <em>touch</em></h2><div class="s-body"><p style="max-width:52ch">A headset replaces the real world with a digital one. Sensors track your head and hands so the view responds naturally.</p><div style="margin-top:28px">${sg('c3',[['Immersion','Feeling present'],['Interaction','Acting in real time'],['Imagination','The impossible, experienced']])}</div><div style="margin-top:8px">${sg('c3',[['AR','Layers on the real world'],['MR','Objects that react to your room'],['VR','Fully digital world']])}</div></div>`},
+ {html:`<div class="s-eye">A brief history</div><h2>From stereoscope to <em>spatial computing</em></h2><div class="s-body" style="display:flex;align-items:center"><div class="s-tl" style="width:100%">${HIST.map(h=>`<div><b>${h[0]}</b><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('')}</div></div>`},
+ {html:`<div class="s-eye">How VR works</div><h2>Six systems <em>working together</em></h2><div class="s-body">${sg('c3',[['Display and optics','Two screens, one per eye, behind lenses create stereoscopic depth and a wide field of view.'],['Tracking (6DoF)','Cameras and sensors follow head position and rotation in six directions.'],['Input','Controllers, hand tracking and eye tracking let you grab, point and select.'],['Rendering','Frames drawn at 72 to 120 Hz. Delay under about 20 ms prevents motion sickness.'],['Spatial audio','3D sound that changes with head direction.'],['Haptics','Vibration and force feedback add touch.']])}</div>`},
+ {html:`<div class="s-eye">Types of VR devices</div><h2>Four ways <em>in</em></h2><div class="s-body">${sg('c4',[['PC-tethered','Cabled to a gaming PC for the best graphics. Valve Index, HTC Vive Pro 2.'],['Standalone','Everything in the headset. No PC, no wires. Meta Quest 3 and 3S, from about $299.'],['Console','Plugs into a games console. Sony PlayStation VR2.'],['Mixed reality and glasses','Blend digital content with the real world. Apple Vision Pro, Samsung Galaxy XR, Ray-Ban Meta.']])}</div>`},
+ {cls:'photo',img:'heal',html:`<div class="s-eye">Where VR is used today</div><h2>Far beyond <em>games</em></h2><div class="s-body">${sg('c2',[['Gaming','Over $2B spent on the Quest Store'],['Healthcare','230% better scores in a surgical trial'],['Architecture','2 in 3 large US firms use VR'],['Education','4&times; faster learning than classroom'],['Training','17,000 headsets at Walmart'],['Social','158,192 people in VRChat at once']])}</div>`},
+ {cls:'photo',img:'shop',html:`<div class="s-eye">VR in e-commerce and retail</div><h2>See, touch and try <em>before you buy</em></h2><div class="s-body">${sg('c2',[['Virtual stores','Walk a 3D shop and add to cart from home.'],['See it in your space','True-to-scale furniture in your room, like IKEA and Wayfair apps.'],['Virtual try-on','Clothes, glasses, shoes and make-up on an avatar or your own image.'],['Virtual showrooms','Configure cars and homes, like Audi’s VR dealer experience.']])}<p style="margin-top:18px"><b style="color:var(--paper)">Why retailers invest:</b> more engagement, more buyer confidence, fewer returns, endless shelf space and richer data. Shopify stores that add 3D see a 94% average conversion lift.</p></div>`},
+ {html:`<div class="s-eye">The XR market in 2025</div><h2>Glasses <em>are winning</em></h2><div class="s-body" style="display:flex;flex-direction:column;justify-content:center"><div class="sg c3"><div><span class="big">+44.4%</span><p style="margin-top:12px">growth in global XR shipments in 2025</p></div><div><span class="big">&minus;42%</span><p style="margin-top:12px">fall in Meta Quest shipments as demand shifts to glasses</p></div><div><span class="big">~45K</span><p style="margin-top:12px">Apple Vision Pro units in 2025, down from ~390K in 2024</p></div></div><p style="margin-top:36px;font-size:14px;color:var(--dust)">Source: IDC AR/VR Headset Tracker, March 2026; The Register, January 2026.</p></div>`},
+ {html:`<div class="s-eye">Benefits and challenges</div><h2>Powerful, <em>not perfect</em></h2><div class="s-body"><div class="sg c2"><div><h3 style="color:var(--brass)">Benefits</h3>${[['Learning by doing','People remember more when they experience it'],['Safe practice','Rehearse dangerous or costly tasks with zero risk'],['No distance','Visit stores, sites and classrooms from anywhere'],['Stronger engagement','Holds attention longer than 2D media']].map(x=>`<p style="margin-top:12px"><b style="color:var(--paper)">${x[0]}.</b> ${x[1]}</p>`).join('')}</div><div><h3 style="color:var(--dust)">Challenges</h3>${[['High cost','Premium headsets cost up to $3,500, plus content'],['Motion sickness','Lag or mismatched motion causes discomfort'],['Comfort','Heavy headsets and short sessions'],['Privacy','Headsets collect eye, body and room data']].map(x=>`<p style="margin-top:12px"><b style="color:var(--paper)">${x[0]}.</b> ${x[1]}</p>`).join('')}</div></div></div>`},
+ {html:`<div class="s-eye">The future of VR</div><h2>Lighter, smarter, <em>everywhere</em></h2><div class="s-body"><div class="sg c2" style="grid-template-columns:1.5fr 1fr"><div>${sg('c2',[['Lighter devices','IDC expects display glasses to outsell VR/MR headsets by 2027.'],['AI built in','Assistants, voice control and AI-generated 3D worlds.'],['5G and cloud rendering','Heavy graphics move to the cloud, so devices get lighter.'],['Immersive commerce','3D catalogues, virtual try-on and social shopping become standard.']])}</div><div><p style="color:var(--dust);font-size:13px;letter-spacing:.14em;text-transform:uppercase">IDC forecast</p><span class="big" style="margin-top:14px">33.5%</span><p>expected XR shipment growth in 2026</p><span class="big" style="margin-top:26px">26.5%</span><p>yearly growth (CAGR) forecast, 2026 to 2030</p></div></div></div>`},
+ {cls:'photo',img:'meet',html:`<div class="s-eye">Conclusion</div><h2>Why it <em>matters</em></h2><div class="s-body" style="display:grid;gap:14px;align-content:start">${['VR builds fully immersive worlds with headsets, tracking and real-time 3D graphics.','It grew from 1960s lab experiments into technology used in gaming, education, healthcare and industry.','In e-commerce, VR lets customers see and try products online, which builds trust and cuts returns.','Cost and comfort still hold headsets back, so the market is moving to lighter glasses and AI.'].map(x=>`<p style="border-top:1px solid var(--line);padding-top:12px">${x}</p>`).join('')}<p style="font-family:var(--serif);font-size:clamp(40px,4.4vw,72px);color:var(--paper);margin-top:16px;line-height:1">Thank you. <em>Questions?</em></p></div>`},
+ {html:`<div class="s-eye">References</div><h2>Sources</h2><div class="s-body"><ol class="s-refs">${SOURCES.map(s=>`<li>${s}</li>`).join('')}<li>Photography: Pexels (Shvets Production, Eren Li, Mikhail Nilov, Michael Berdyugin, Tima Miroshnichenko, Derick Makwasi, Max Fischer, Freek Wolsink, @srijonism).</li></ol></div>`}
+];
+const deck=$('#deck'), dt=$('#deckTrack');
+dt.innerHTML=S.map((s,i)=>{ const inner=s.img?`<div>${s.html}</div><div class="ph"><img src="img/${s.img}.jpg" alt="" loading="lazy"></div>`:s.html; return `<article class="slide ${s.cls||''}" aria-roledescription="slide" aria-label="Slide ${i+1} of ${S.length}">${inner}<span class="s-no">${String(i+1).padStart(2,'0')} / ${S.length}</span></article>`; }).join('');
+const slides=$$('.slide'); let di=0;
+function cur(){ return Math.round(dt.scrollLeft/dt.clientWidth); }
+function go(i){ di=Math.max(0,Math.min(S.length-1,i)); slides[di].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'}); upd(); }
+function upd(){ $('#deckCtr').textContent=`${di+1} / ${S.length}`; $('#deckProg').style.width=((di+1)/S.length*100)+'%'; }
+let st; dt.addEventListener('scroll',()=>{ clearTimeout(st); st=setTimeout(()=>{ const c=cur(); if(c!==di){ di=c; upd(); } },140); },{passive:true});
+function openDeck(){ deck.hidden=false; document.body.style.overflow='hidden'; dt.scrollLeft=0; di=0; upd(); $('#dNext').focus(); try{ deck.requestFullscreen&&deck.requestFullscreen().catch(()=>{}); }catch(e){} }
+function closeDeck(){ deck.hidden=true; document.body.style.overflow=''; try{ document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); }catch(e){} }
+$$('[data-present]').forEach(b=>b.addEventListener('click',openDeck));
+$('#deckClose').onclick=closeDeck; $('#dPrev').onclick=()=>go(di-1); $('#dNext').onclick=()=>go(di+1);
+addEventListener('keydown',e=>{
+  if(!svbox.hidden&&e.key==='Escape'){ closeSV(); return; }
+  if(deck.hidden){ if((e.key==='p'||e.key==='P') && svbox.hidden && !e.target.closest('input,textarea')) openDeck(); return; }
+  if(['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(di+1); }
+  else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); go(di-1); }
+  else if(e.key==='Home'){ go(0); } else if(e.key==='End'){ go(S.length-1); }
+  else if(e.key==='Escape'){ closeDeck(); }
+});
+addEventListener('resize',()=>{ if(!deck.hidden) dt.scrollLeft=di*dt.clientWidth; });
+if(location.hash==='#present') openDeck();
+addEventListener('hashchange',()=>{ if(location.hash==='#present') openDeck(); });
+</script>
+
+</body></html>
