@@ -428,7 +428,7 @@ nav.top .links a:hover::after{transform:scaleX(1);transform-origin:left}
     <div class="glow"></div>
     <div class="copy wrap" id="heroCopy">
       <div>
-        <div class="eyebrow">ECOM ESE &middot; Parth Agrawal</div>
+        <div class="eyebrow">ECOM ESE &middot; Parth, Darshil, Ashmit &amp; Anik</div>
         <h1><span>The world, <em>rebuilt</em></span><span>around you.</span></h1>
       </div>
       <div class="side">From living rooms to operating theatres, virtual reality now puts people inside the work.<div class="eyebrow">Scroll to step inside &darr;</div></div>
@@ -575,7 +575,7 @@ nav.top .links a:hover::after{transform:scaleX(1);transform-origin:left}
     <div>
       <h4>Sources</h4>
       <ol id="sources"></ol>
-      <p style="margin-top:24px">ECOM ESE presentation by Parth Agrawal, December 2026.</p>
+      <p style="margin-top:24px">ECOM ESE presentation by Parth, Darshil, Ashmit and Anik, December 2026.</p>
     </div>
   </div>
 </footer>
@@ -907,7 +907,7 @@ requestAnimationFrame(tick);
 /* ---------- presenter ---------- */
 const sg=(cls,items)=>`<div class="sg ${cls}">${items.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
 const S=[
- {cls:'title-slide',html:`<div class="bg"><img src="img/hero.jpg" alt=""></div><div class="s-eye">ECOM ESE &middot; December 2026</div><h2>Virtual<br><em>Reality</em></h2><p style="margin-top:20px;font-size:clamp(18px,1.8vw,28px);max-width:32ch">Immersive technology and its growing role in e-commerce. Presented by Parth Agrawal.</p>`},
+ {cls:'title-slide',html:`<div class="bg"><img src="img/hero.jpg" alt=""></div><div class="s-eye">ECOM ESE &middot; December 2026</div><h2>Virtual<br><em>Reality</em></h2><p style="margin-top:20px;font-size:clamp(18px,1.8vw,28px);max-width:32ch">Immersive technology and its growing role in e-commerce. Presented by Parth, Darshil, Ashmit and Anik.</p>`},
  {cls:'photo',img:'what',html:`<div class="s-eye">What is virtual reality?</div><h2>A 3D world you can see, hear and <em>touch</em></h2><div class="s-body"><p style="max-width:52ch">A headset replaces the real world with a digital one. Sensors track your head and hands so the view responds naturally.</p><div style="margin-top:28px">${sg('c3',[['Immersion','Feeling present'],['Interaction','Acting in real time'],['Imagination','The impossible, experienced']])}</div><div style="margin-top:8px">${sg('c3',[['AR','Layers on the real world'],['MR','Objects that react to your room'],['VR','Fully digital world']])}</div></div>`},
  {html:`<div class="s-eye">A brief history</div><h2>From stereoscope to <em>spatial computing</em></h2><div class="s-body" style="display:flex;align-items:center"><div class="s-tl" style="width:100%">${HIST.map(h=>`<div><b>${h[0]}</b><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('')}</div></div>`},
  {html:`<div class="s-eye">How VR works</div><h2>Six systems <em>working together</em></h2><div class="s-body">${sg('c3',[['Display and optics','Two screens, one per eye, behind lenses create stereoscopic depth and a wide field of view.'],['Tracking (6DoF)','Cameras and sensors follow head position and rotation in six directions.'],['Input','Controllers, hand tracking and eye tracking let you grab, point and select.'],['Rendering','Frames drawn at 72 to 120 Hz. Delay under about 20 ms prevents motion sickness.'],['Spatial audio','3D sound that changes with head direction.'],['Haptics','Vibration and force feedback add touch.']])}</div>`},
